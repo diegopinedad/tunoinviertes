@@ -142,11 +142,33 @@ footer{background:var(--dark2);border-top:1px solid rgba(255,255,255,0.05);paddi
 .footer-logo-line{width:4px;height:22px;background:linear-gradient(to bottom,var(--neon-blue),var(--neon-green));border-radius:2px}
 .footer-text{font-size:0.76rem;color:var(--text-muted);line-height:1.8;max-width:600px;margin:0 auto 1.2rem}
 .footer-disclaimer{font-size:0.66rem;color:rgba(255,255,255,0.18);max-width:700px;margin:0 auto}
+/* TELEGRAM */
+.tg-float{position:fixed;bottom:2rem;right:2rem;z-index:999;display:flex;align-items:center;gap:0.6rem;background:#229ED9;color:#fff;text-decoration:none;padding:0.75rem 1.2rem 0.75rem 0.9rem;border-radius:50px;box-shadow:0 4px 24px rgba(34,158,217,0.5);font-family:'Orbitron',monospace;font-size:0.65rem;letter-spacing:1.5px;transition:all 0.3s;animation:tgPulse 3s ease-in-out infinite}
+.tg-float:hover{background:#1a8bbf;transform:translateY(-3px);box-shadow:0 8px 32px rgba(34,158,217,0.65)}
+.tg-float svg{width:22px;height:22px;flex-shrink:0}
+@keyframes tgPulse{0%,100%{box-shadow:0 4px 24px rgba(34,158,217,0.5)}50%{box-shadow:0 4px 32px rgba(34,158,217,0.8)}}
+.tg-section{padding:5rem 2rem;background:linear-gradient(135deg,#0a1628 0%,#0d2137 60%,#0a1628 100%);text-align:center;position:relative;overflow:hidden}
+.tg-section::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(34,158,217,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(34,158,217,0.05) 1px,transparent 1px);background-size:50px 50px;pointer-events:none}
+.tg-inner{position:relative;z-index:1;max-width:720px;margin:0 auto}
+.tg-icon-wrap{width:72px;height:72px;background:#229ED9;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;box-shadow:0 0 40px rgba(34,158,217,0.45)}
+.tg-icon-wrap svg{width:40px;height:40px}
+.tg-stats{display:flex;justify-content:center;gap:3rem;margin:2rem 0;flex-wrap:wrap}
+.tg-stat-val{font-family:'Orbitron',monospace;font-size:1.3rem;font-weight:700;color:#229ED9}
+.tg-stat-label{font-size:0.68rem;color:rgba(255,255,255,0.45);margin-top:0.25rem;letter-spacing:1px;text-transform:uppercase}
+.tg-features{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin:1.5rem 0 2rem}
+.tg-feature{font-size:0.78rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:0.4rem}
+.tg-feature::before{content:'✓';color:#229ED9;font-weight:700;font-size:0.9rem}
+.tg-btn{display:inline-flex;align-items:center;gap:0.75rem;background:#229ED9;color:#fff;text-decoration:none;padding:1rem 2.5rem;font-family:'Orbitron',monospace;font-size:0.78rem;font-weight:700;letter-spacing:2px;border-radius:6px;transition:all 0.3s;box-shadow:0 4px 20px rgba(34,158,217,0.4)}
+.tg-btn:hover{background:#1a8bbf;transform:translateY(-2px);box-shadow:0 8px 32px rgba(34,158,217,0.6)}
+.tg-btn svg{width:20px;height:20px}
 @media(max-width:768px){
   .nav-links{display:none}
   .strat-compare{grid-template-columns:1fr}
   .tabs{overflow-x:auto}
   .trades-header,.trade-row{grid-template-columns:0.9fr 0.8fr 1fr 1fr 0.8fr}
+  .tg-float span{display:none}
+  .tg-float{padding:0.9rem}
+  .tg-stats{gap:1.5rem}
 }
 
 /* CALCULADORA */
@@ -213,6 +235,7 @@ footer{background:var(--dark2);border-top:1px solid rgba(255,255,255,0.05);paddi
     <li><a href="#como-funciona">Cómo funciona</a></li>
     <li><a href="#calculadora">Calculadora</a></li>
     <li><a href="#faq">FAQ</a></li>
+    <li><a href="#telegram" style="color:#229ED9">Telegram</a></li>
   </ul>
   <a href="#planes" class="nav-cta">Empezar gratis</a>
 </nav>
@@ -696,6 +719,57 @@ footer{background:var(--dark2);border-top:1px solid rgba(255,255,255,0.05);paddi
     <p style="font-size:0.7rem;color:var(--text-muted);margin-top:1.5rem">Python 3.11+ requerido &nbsp;·&nbsp; Windows / Mac / Linux &nbsp;·&nbsp; 100% gratuito</p>
   </div>
 </section>
+
+<!-- TELEGRAM -->
+<section class="tg-section" id="telegram">
+  <div class="tg-inner">
+    <div class="tg-icon-wrap">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 14.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/></svg>
+    </div>
+    <div style="font-family:'Orbitron',monospace;font-size:0.65rem;letter-spacing:4px;color:#229ED9;text-transform:uppercase;margin-bottom:0.8rem">Comunidad en vivo</div>
+    <h2 style="font-family:'Orbitron',monospace;font-size:clamp(1.5rem,3vw,2.3rem);font-weight:900;color:#fff;margin-bottom:1rem">Señales en tiempo real por <span style="color:#229ED9">Telegram</span></h2>
+    <p style="color:rgba(255,255,255,0.6);font-size:0.95rem;line-height:1.8;max-width:560px;margin:0 auto">Cada vez que el bot entra o sale de una operación, lo publicamos en el grupo. Ve el track record completo en vivo. Gratis, sin registro.</p>
+
+    <div class="tg-stats">
+      <div>
+        <div class="tg-stat-val">24/7</div>
+        <div class="tg-stat-label">Señales en vivo</div>
+      </div>
+      <div>
+        <div class="tg-stat-val">BTC/USDT</div>
+        <div class="tg-stat-label">Par operado</div>
+      </div>
+      <div>
+        <div class="tg-stat-val">15 MIN</div>
+        <div class="tg-stat-label">Timeframe</div>
+      </div>
+      <div>
+        <div class="tg-stat-val">Gratis</div>
+        <div class="tg-stat-label">Sin costo</div>
+      </div>
+    </div>
+
+    <div class="tg-features">
+      <div class="tg-feature">Señal de entrada LONG / SHORT</div>
+      <div class="tg-feature">Precio exacto de entrada</div>
+      <div class="tg-feature">Take Profit y Stop Loss</div>
+      <div class="tg-feature">Resultado de cada trade</div>
+      <div class="tg-feature">Track record público</div>
+    </div>
+
+    <a href="https://t.me/aicriptobots" target="_blank" class="tg-btn">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 14.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/></svg>
+      Unirme al grupo gratis
+    </a>
+    <p style="font-size:0.7rem;color:rgba(255,255,255,0.3);margin-top:1.2rem">Grupo público · Acceso inmediato · Sin registro</p>
+  </div>
+</section>
+
+<!-- BOTÓN FLOTANTE TELEGRAM -->
+<a href="https://t.me/aicriptobots" target="_blank" class="tg-float">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 14.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/></svg>
+  <span>Señales en vivo</span>
+</a>
 
 <footer>
   <div class="footer-logo">
