@@ -251,16 +251,10 @@ footer{background:linear-gradient(180deg,#0D1F38,#0A1628);border-top:1px solid r
   <!-- TRUST SIGNALS -->
   <div style="display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.5rem">
     <div style="display:flex;align-items:center;gap:0.4rem;background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.2);padding:0.35rem 0.9rem;border-radius:50px;font-size:0.68rem;color:var(--text-muted);font-family:'Orbitron',monospace;letter-spacing:1px">
-      <span style="color:#34D399">●</span> Conectado Binance API
-    </div>
-    <div style="display:flex;align-items:center;gap:0.4rem;background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.2);padding:0.35rem 0.9rem;border-radius:50px;font-size:0.68rem;color:var(--text-muted);font-family:'Orbitron',monospace;letter-spacing:1px">
-      <span style="color:#38BDF8">●</span> Operando desde 2025
+      <span style="color:#34D399">●</span> Bot activo 24/7 en Railway
     </div>
     <div style="display:flex;align-items:center;gap:0.4rem;background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.2);padding:0.35rem 0.9rem;border-radius:50px;font-size:0.68rem;color:var(--text-muted);font-family:'Orbitron',monospace;letter-spacing:1px">
       <span style="color:#F59E0B">●</span> Track record público
-    </div>
-    <div style="display:flex;align-items:center;gap:0.4rem;background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.2);padding:0.35rem 0.9rem;border-radius:50px;font-size:0.68rem;color:var(--text-muted);font-family:'Orbitron',monospace;letter-spacing:1px">
-      <span style="color:#34D399">●</span> Estrategia backtestada
     </div>
   </div>
     <div class="hero-btns">
@@ -272,21 +266,25 @@ footer{background:linear-gradient(180deg,#0D1F38,#0A1628);border-top:1px solid r
 
 <div class="ticker">
   <div class="ticker-inner">
-    <div class="ticker-item"><span class="ticker-label">BTC/USDT</span><span class="ticker-val" id="btc-price">$--</span></div>
     <div class="ticker-item"><span class="ticker-label">Free PnL 6M</span><span class="ticker-val">+68.1%</span></div>
     <div class="ticker-item"><span class="ticker-label">Free PnL 12M</span><span class="ticker-val">+52.0%</span></div>
     <div class="ticker-item"><span class="ticker-label">Free Win Rate</span><span class="ticker-val">36.4%</span></div>
     <div class="ticker-item"><span class="ticker-label">Free TP</span><span class="ticker-val">4%</span></div>
     <div class="ticker-item"><span class="ticker-label">Free SL</span><span class="ticker-val">1%</span></div>
+    <div class="ticker-item"><span class="ticker-label">Pro PnL 6M</span><span class="ticker-val">+77.0%</span></div>
+    <div class="ticker-item"><span class="ticker-label">Pro Win Rate</span><span class="ticker-val">41.2%</span></div>
+    <div class="ticker-item"><span class="ticker-label">Pro TP</span><span class="ticker-val">5%</span></div>
     <div class="ticker-item"><span class="ticker-label">Leverage</span><span class="ticker-val">5x</span></div>
     <div class="ticker-item"><span class="ticker-label">Timeframe</span><span class="ticker-val">15 MIN</span></div>
     <div class="ticker-item"><span class="ticker-label">Par</span><span class="ticker-val">BTC/USDT</span></div>
-    <div class="ticker-item"><span class="ticker-label">BTC/USDT</span><span class="ticker-val">$--</span></div>
     <div class="ticker-item"><span class="ticker-label">Free PnL 6M</span><span class="ticker-val">+68.1%</span></div>
     <div class="ticker-item"><span class="ticker-label">Free PnL 12M</span><span class="ticker-val">+52.0%</span></div>
     <div class="ticker-item"><span class="ticker-label">Free Win Rate</span><span class="ticker-val">36.4%</span></div>
     <div class="ticker-item"><span class="ticker-label">Free TP</span><span class="ticker-val">4%</span></div>
     <div class="ticker-item"><span class="ticker-label">Free SL</span><span class="ticker-val">1%</span></div>
+    <div class="ticker-item"><span class="ticker-label">Pro PnL 6M</span><span class="ticker-val">+77.0%</span></div>
+    <div class="ticker-item"><span class="ticker-label">Pro Win Rate</span><span class="ticker-val">41.2%</span></div>
+    <div class="ticker-item"><span class="ticker-label">Pro TP</span><span class="ticker-val">5%</span></div>
     <div class="ticker-item"><span class="ticker-label">Leverage</span><span class="ticker-val">5x</span></div>
     <div class="ticker-item"><span class="ticker-label">Timeframe</span><span class="ticker-val">15 MIN</span></div>
     <div class="ticker-item"><span class="ticker-label">Par</span><span class="ticker-val">BTC/USDT</span></div>
@@ -299,44 +297,12 @@ footer{background:linear-gradient(180deg,#0D1F38,#0A1628);border-top:1px solid r
   <h2 class="section-title">Dashboard del <span style="color:var(--neon-blue)">Bot</span></h2>
   <p class="section-sub">Resultados en cuenta demo de Binance Futures Testnet. Compara el desempeño de ambas versiones.</p>
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('pro',this)">★ Bot Pro</button>
-    <button class="tab-btn" onclick="switchTab('free',this)">Bot Free</button>
-  </div>
-
-  <!-- PRO TAB -->
-  <div class="tab-content active" id="tab-pro">
-    <div class="dashboard">
-      <div class="dash-header">
-        <div class="dash-title">BOT PRO — EMA 5/21 + EMA200 + STOCH FILTRO | BTCUSDT 15M</div>
-        <div class="dash-status"><div class="dot-pulse"></div> ACTIVO</div>
-      </div>
-      <div class="metrics-grid">
-        <div class="metric-card green"><div class="metric-label">PnL 6 Meses</div><div class="metric-val green">+77.0%</div><div class="metric-sub">Backtesting validado</div></div>
-        <div class="metric-card blue"><div class="metric-label">Win Rate</div><div class="metric-val blue">41.2%</div><div class="metric-sub">~55 trades / 6m</div></div>
-        <div class="metric-card gold"><div class="metric-label">Profit Factor</div><div class="metric-val gold">3.50</div><div class="metric-sub">Ganancia vs Pérdida</div></div>
-        <div class="metric-card green"><div class="metric-label">Take Profit</div><div class="metric-val green">5%</div><div class="metric-sub">Stop Loss: 1%</div></div>
-        <div class="metric-card green"><div class="metric-label">Capital Final</div><div class="metric-val green">$17,700</div><div class="metric-sub">Desde $10,000</div></div>
-        <div class="metric-card blue"><div class="metric-label">BTC Precio</div><div class="metric-val blue" id="dash-btc">$--</div><div class="metric-sub" id="dash-time">--</div></div>
-      </div>
-      <div class="chart-area">
-        <div class="chart-label">CURVA DE CAPITAL — 6 MESES (BOT PRO) | +77.0%</div>
-        <svg width="100%" height="100%" viewBox="0 0 800 160" preserveAspectRatio="none" style="position:absolute;inset:0">
-          <defs><linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00FF7F" stop-opacity="0.32"/><stop offset="100%" stop-color="#00FF7F" stop-opacity="0"/></linearGradient></defs>
-          <path d="M0,148 L50,152 L100,148 L150,140 L200,145 L240,132 L280,120 L320,115 L360,122 L400,105 L440,95 L480,82 L510,88 L550,70 L590,58 L630,50 L670,40 L720,30 L770,22 L800,18" fill="none" stroke="#00FF7F" stroke-width="2.5"/>
-          <path d="M0,148 L50,152 L100,148 L150,140 L200,145 L240,132 L280,120 L320,115 L360,122 L400,105 L440,95 L480,82 L510,88 L550,70 L590,58 L630,50 L670,40 L720,30 L770,22 L800,18 L800,160 L0,160Z" fill="url(#gP)"/>
-        </svg>
-      </div>
-      <div class="trades-header"><div>Fecha</div><div>Tipo</div><div>Entrada</div><div>Salida</div><div>PnL</div></div>
-      <div class="trade-row"><div style="font-size:0.7rem;color:var(--text-muted)">2026-04-27</div><div><span class="badge short">SHORT</span></div><div style="font-family:monospace">76,230</div><div style="font-family:monospace">72,419</div><div class="pnl-pos">+5.00%</div></div>
-      <div class="trade-row"><div style="font-size:0.7rem;color:var(--text-muted)">2026-04-18</div><div><span class="badge long">LONG</span></div><div style="font-family:monospace">83,450</div><div style="font-family:monospace">82,616</div><div class="pnl-neg">-1.00%</div></div>
-      <div class="trade-row"><div style="font-size:0.7rem;color:var(--text-muted)">2026-04-08</div><div><span class="badge long">LONG</span></div><div style="font-family:monospace">74,500</div><div style="font-family:monospace">78,225</div><div class="pnl-pos">+5.00%</div></div>
-      <div class="trade-row"><div style="font-size:0.7rem;color:var(--text-muted)">2026-03-31</div><div><span class="badge long">LONG</span></div><div style="font-family:monospace">82,310</div><div style="font-family:monospace">86,426</div><div class="pnl-pos">+5.00%</div></div>
-      <div class="trade-row"><div style="font-size:0.7rem;color:var(--text-muted)">2026-03-12</div><div><span class="badge short">SHORT</span></div><div style="font-family:monospace">79,100</div><div style="font-family:monospace">78,309</div><div class="pnl-neg">-1.00%</div></div>
-    </div>
+    <button class="tab-btn active free-tab" onclick="switchTab('free',this)">Bot Free</button>
+    <button class="tab-btn" onclick="switchTab('pro',this)">★ Bot Pro</button>
   </div>
 
   <!-- FREE TAB -->
-  <div class="tab-content" id="tab-free">
+  <div class="tab-content active" id="tab-free">
     <div class="dashboard" style="border-color:rgba(0,191,255,0.25)">
       <div class="dash-header">
         <div class="dash-title" style="color:var(--neon-blue)">BOT FREE — EMA 5/21 + EMA100 + STOCH FILTRO | BTCUSDT 15M</div>
@@ -364,6 +330,38 @@ footer{background:linear-gradient(180deg,#0D1F38,#0A1628);border-top:1px solid r
       <div class="trade-row"><div style="font-size:0.7rem;color:var(--text-muted)">2026-04-20</div><div><span class="badge long">LONG</span></div><div style="font-family:monospace">74,517</div><div style="font-family:monospace">77,498</div><div class="pnl-pos">+4.00%</div></div>
       <div class="trade-row"><div style="font-size:0.7rem;color:var(--text-muted)">2026-04-17</div><div><span class="badge short">SHORT</span></div><div style="font-family:monospace">77,058</div><div style="font-family:monospace">74,136</div><div class="pnl-pos">+4.00%</div></div>
       <div class="trade-row"><div style="font-size:0.7rem;color:var(--text-muted)">2026-04-09</div><div><span class="badge long">LONG</span></div><div style="font-family:monospace">74,550</div><div style="font-family:monospace">73,805</div><div class="pnl-neg">-1.00%</div></div>
+    </div>
+  </div>
+
+  <!-- PRO TAB -->
+  <div class="tab-content" id="tab-pro">
+    <div class="dashboard">
+      <div class="dash-header">
+        <div class="dash-title">BOT PRO — EMA 5/21 + EMA200 + STOCH FILTRO | BTCUSDT 15M</div>
+        <div class="dash-status"><div class="dot-pulse"></div> ACTIVO</div>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-card green"><div class="metric-label">PnL 6 Meses</div><div class="metric-val green">+77.0%</div><div class="metric-sub">Backtesting validado</div></div>
+        <div class="metric-card blue"><div class="metric-label">Win Rate</div><div class="metric-val blue">41.2%</div><div class="metric-sub">~55 trades / 6m</div></div>
+        <div class="metric-card gold"><div class="metric-label">Profit Factor</div><div class="metric-val gold">3.50</div><div class="metric-sub">Ganancia vs Pérdida</div></div>
+        <div class="metric-card green"><div class="metric-label">Take Profit</div><div class="metric-val green">5%</div><div class="metric-sub">Stop Loss: 1%</div></div>
+        <div class="metric-card green"><div class="metric-label">Capital Final</div><div class="metric-val green">$17,700</div><div class="metric-sub">Desde $10,000</div></div>
+        <div class="metric-card blue"><div class="metric-label">BTC Precio</div><div class="metric-val blue" id="dash-btc">$--</div><div class="metric-sub" id="dash-time">--</div></div>
+      </div>
+      <div class="chart-area">
+        <div class="chart-label">CURVA DE CAPITAL — 6 MESES (BOT PRO) | +77.0%</div>
+        <svg width="100%" height="100%" viewBox="0 0 800 160" preserveAspectRatio="none" style="position:absolute;inset:0">
+          <defs><linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00FF7F" stop-opacity="0.32"/><stop offset="100%" stop-color="#00FF7F" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0,148 L50,152 L100,148 L150,140 L200,145 L240,132 L280,120 L320,115 L360,122 L400,105 L440,95 L480,82 L510,88 L550,70 L590,58 L630,50 L670,40 L720,30 L770,22 L800,18" fill="none" stroke="#00FF7F" stroke-width="2.5"/>
+          <path d="M0,148 L50,152 L100,148 L150,140 L200,145 L240,132 L280,120 L320,115 L360,122 L400,105 L440,95 L480,82 L510,88 L550,70 L590,58 L630,50 L670,40 L720,30 L770,22 L800,18 L800,160 L0,160Z" fill="url(#gP)"/>
+        </svg>
+      </div>
+      <div class="trades-header"><div>Fecha</div><div>Tipo</div><div>Entrada</div><div>Salida</div><div>PnL</div></div>
+      <div class="trade-row"><div style="font-size:0.7rem;color:var(--text-muted)">2026-04-27</div><div><span class="badge short">SHORT</span></div><div style="font-family:monospace">76,230</div><div style="font-family:monospace">72,419</div><div class="pnl-pos">+5.00%</div></div>
+      <div class="trade-row"><div style="font-size:0.7rem;color:var(--text-muted)">2026-04-18</div><div><span class="badge long">LONG</span></div><div style="font-family:monospace">83,450</div><div style="font-family:monospace">82,616</div><div class="pnl-neg">-1.00%</div></div>
+      <div class="trade-row"><div style="font-size:0.7rem;color:var(--text-muted)">2026-04-08</div><div><span class="badge long">LONG</span></div><div style="font-family:monospace">74,500</div><div style="font-family:monospace">78,225</div><div class="pnl-pos">+5.00%</div></div>
+      <div class="trade-row"><div style="font-size:0.7rem;color:var(--text-muted)">2026-03-31</div><div><span class="badge long">LONG</span></div><div style="font-family:monospace">82,310</div><div style="font-family:monospace">86,426</div><div class="pnl-pos">+5.00%</div></div>
+      <div class="trade-row"><div style="font-size:0.7rem;color:var(--text-muted)">2026-03-12</div><div><span class="badge short">SHORT</span></div><div style="font-family:monospace">79,100</div><div style="font-family:monospace">78,309</div><div class="pnl-neg">-1.00%</div></div>
     </div>
   </div>
 </section>
@@ -427,28 +425,7 @@ footer{background:linear-gradient(180deg,#0D1F38,#0A1628);border-top:1px solid r
     </div>
   </div>
 
-  <!-- Tabla comparativa -->
-  <div style="margin-top:2rem;background:var(--dark2);border:1px solid var(--card-border);overflow-x:auto">
-    <table style="width:100%;border-collapse:collapse;font-size:0.8rem">
-      <thead>
-        <tr style="border-bottom:1px solid rgba(0,191,255,0.15)">
-          <th style="padding:0.85rem 1.2rem;text-align:left;font-family:'Orbitron',monospace;font-size:0.62rem;letter-spacing:2px;color:var(--text-muted)">CARACTERÍSTICA</th>
-          <th style="padding:0.85rem 1.2rem;text-align:center;font-family:'Orbitron',monospace;font-size:0.62rem;letter-spacing:2px;color:var(--neon-blue)">BOT FREE</th>
-          <th style="padding:0.85rem 1.2rem;text-align:center;font-family:'Orbitron',monospace;font-size:0.62rem;letter-spacing:2px;color:var(--neon-green)">BOT PRO ★</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="padding:0.7rem 1.2rem;color:var(--text-muted)">Indicadores</td><td style="padding:0.7rem 1.2rem;text-align:center">EMA 5/21/100 + RSI</td><td style="padding:0.7rem 1.2rem;text-align:center;color:var(--neon-green)">EMA 5/21/200 + RSI + Stoch</td></tr>
-        <tr style="border-bottom:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.01)"><td style="padding:0.7rem 1.2rem;color:var(--text-muted)">Take Profit</td><td style="padding:0.7rem 1.2rem;text-align:center">4%</td><td style="padding:0.7rem 1.2rem;text-align:center;color:var(--neon-green)">5%</td></tr>
-        <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="padding:0.7rem 1.2rem;color:var(--text-muted)">Stop Loss</td><td style="padding:0.7rem 1.2rem;text-align:center">1%</td><td style="padding:0.7rem 1.2rem;text-align:center">1%</td></tr>
-        <tr style="border-bottom:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.01)"><td style="padding:0.7rem 1.2rem;color:var(--text-muted)">PnL backtesting</td><td style="padding:0.7rem 1.2rem;text-align:center">+68.1% (6m)</td><td style="padding:0.7rem 1.2rem;text-align:center;color:var(--neon-green);font-weight:600">+77.0% (6m)</td></tr>
-        <tr style="border-bottom:1px solid rgba(255,255,255,0.04)"><td style="padding:0.7rem 1.2rem;color:var(--text-muted)">Win Rate</td><td style="padding:0.7rem 1.2rem;text-align:center">36.4%</td><td style="padding:0.7rem 1.2rem;text-align:center">41.2%</td></tr>
-        <tr style="border-bottom:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.01)"><td style="padding:0.7rem 1.2rem;color:var(--text-muted)">Filtro Estocástico</td><td style="padding:0.7rem 1.2rem;text-align:center;color:#ff4444">✗ No</td><td style="padding:0.7rem 1.2rem;text-align:center;color:var(--neon-green)">✓ Sí</td></tr>
-        <tr><td style="padding:0.7rem 1.2rem;color:var(--text-muted)">Precio</td><td style="padding:0.7rem 1.2rem;text-align:center;color:var(--neon-blue);font-weight:600">GRATIS</td><td style="padding:0.7rem 1.2rem;text-align:center;color:var(--neon-green);font-weight:600">$29/mes</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p style="font-size:0.72rem;color:var(--text-muted);margin-top:0.8rem">* Resultados en Binance Futures Testnet. Backtesting no garantiza resultados futuros.</p>
+
 </section>
 
 <!-- PLANES -->
@@ -657,34 +634,18 @@ footer{background:linear-gradient(180deg,#0D1F38,#0A1628);border-top:1px solid r
 
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
-        <span>¿Necesito experiencia en trading para usar el bot?</span>
-        <span class="faq-icon">+</span>
-      </button>
-      <div class="faq-a">No. El bot opera de forma completamente autónoma una vez configurado. Solo necesitas instalar Python, crear una cuenta en Binance Testnet (demo, sin dinero real) y pegar tus API keys en el archivo. La guía paso a paso está incluida.</div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
         <span>¿El bot opera con dinero real?</span>
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-a">El bot Free está configurado por defecto para operar en <strong style="color:var(--neon-blue)">Binance Futures Testnet</strong> — una cuenta demo con $10,000 virtuales, sin riesgo real. Si deseas conectarlo a tu cuenta real, debes modificar la configuración y asumir plena responsabilidad. Recomendamos siempre probar en testnet primero.</div>
+      <div class="faq-a">Por defecto opera en <strong style="color:var(--neon-blue)">Binance Futures Testnet</strong> — cuenta demo con $10,000 virtuales, sin riesgo real. Si deseas conectarlo a cuenta real debes modificar la configuración y asumir plena responsabilidad. Siempre recomendamos probar en testnet primero.</div>
     </div>
 
     <div class="faq-item">
       <button class="faq-q" onclick="toggleFaq(this)">
-        <span>¿Qué significa un Win Rate del 36.4% si el bot es rentable?</span>
+        <span>¿Qué significa un Win Rate del 36% si el bot es rentable?</span>
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-a">El Win Rate bajo no implica pérdidas. El secreto está en la <strong style="color:var(--neon-green)">relación riesgo/recompensa</strong>: el bot tiene un Take Profit de 4-5% y un Stop Loss de 1%. Esto significa que cada trade ganador compensa con creces 3-5 trades perdedores. Con un <strong style="color:var(--neon-green)">Profit Factor &gt; 2.0</strong>, el sistema es matemáticamente rentable a largo plazo.</div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
-        <span>¿Cuánto capital necesito para empezar?</span>
-        <span class="faq-icon">+</span>
-      </button>
-      <div class="faq-a">No hay mínimo en testnet (recibes $10,000 virtuales). Para cuenta real, Binance Futures requiere generalmente un mínimo de $100 USDT. Sin embargo, recomendamos al menos $500-$1,000 para que las ganancias sean significativas considerando las comisiones de trading.</div>
+      <div class="faq-a">El secreto está en la <strong style="color:var(--neon-green)">relación riesgo/recompensa</strong>: TP de 4-5% vs SL de 1%. Cada trade ganador compensa 4-5 perdedores. Con un <strong style="color:var(--neon-green)">Profit Factor &gt; 2.0</strong>, el sistema es matemáticamente rentable a largo plazo aunque gane menos de la mitad de los trades.</div>
     </div>
 
     <div class="faq-item">
@@ -692,23 +653,7 @@ footer{background:linear-gradient(180deg,#0D1F38,#0A1628);border-top:1px solid r
         <span>¿Qué diferencia real hay entre Bot Free y Bot Pro?</span>
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-a">La diferencia clave es la <strong style="color:var(--neon-green)">estrategia optimizada</strong>. El Bot Pro usa EMA 5 (más rápida que EMA 9) y añade un filtro de Estocástico que evita entrar en zonas de sobrecompra/sobreventa, reduciendo trades de baja calidad. Además el TP de 5% vs 3% mejora significativamente el ratio ganancia/pérdida. Resultado: +77.0% vs +68.1% en 6 meses con el mismo capital.</div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
-        <span>¿El apalancamiento multiplica también las pérdidas?</span>
-        <span class="faq-icon">+</span>
-      </button>
-      <div class="faq-a">Sí. Con leverage 5x, un Stop Loss de 1% equivale a una pérdida real del 5% de tu capital por trade. Esto está controlado por el bot, pero es crucial entenderlo. Con el 5% de capital por trade y 5x leverage, el máximo que puedes perder en un trade es el <strong style="color:#ff4444">0.25% de tu cuenta total</strong> — un nivel de gestión de riesgo conservador.</div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)">
-        <span>¿Cuántas horas al día debo supervisar el bot?</span>
-        <span class="faq-icon">+</span>
-      </button>
-      <div class="faq-a">El bot opera de forma autónoma 24/7. Solo necesitas asegurarte de que tu computador esté encendido y con internet (o ejecutarlo en un servidor VPS). Recomendamos revisar el archivo de log <code style="color:var(--neon-blue)">track_record.csv</code> una vez al día para monitorear el desempeño.</div>
+      <div class="faq-a">El Bot Pro agrega un <strong style="color:var(--neon-green)">filtro Estocástico</strong> que evita entrar en zonas de sobrecompra/sobreventa, reduciendo trades de baja calidad, y sube el TP a 5%. Resultado: +77.0% vs +68.1% en 6 meses con el mismo capital y mismo riesgo.</div>
     </div>
 
     <div class="faq-item">
@@ -716,7 +661,7 @@ footer{background:linear-gradient(180deg,#0D1F38,#0A1628);border-top:1px solid r
         <span>¿Los resultados de backtesting garantizan ganancias futuras?</span>
         <span class="faq-icon">+</span>
       </button>
-      <div class="faq-a">No. El backtesting muestra cómo habría funcionado la estrategia con datos históricos reales de Binance, pero el mercado futuro puede comportarse diferente. Las métricas que presentamos son honestas y sin curvefitting: fueron obtenidas con datos de 6-12 meses y validadas con Walk-Forward Analysis en el Bot Pro.</div>
+      <div class="faq-a">No. El backtesting muestra cómo habría funcionado la estrategia con datos históricos reales de Binance, pero el mercado futuro puede comportarse diferente. Las métricas son honestas y sin curvefitting, validadas con Walk-Forward Analysis en el Bot Pro.</div>
     </div>
 
   </div>
@@ -736,13 +681,6 @@ footer{background:linear-gradient(180deg,#0D1F38,#0A1628);border-top:1px solid r
   </div>
 </section>
 
-<!-- SECCIÓN DE RIESGOS -->
-<div style="padding:0.9rem 2rem;background:rgba(245,158,11,0.05);border-top:1px solid rgba(245,158,11,0.12);border-bottom:1px solid rgba(245,158,11,0.12);text-align:center">
-  <p style="font-size:0.72rem;color:var(--text-muted);max-width:900px;margin:0 auto;line-height:1.6">
-    <span style="color:#F59E0B;font-family:'Orbitron',monospace;font-size:0.65rem;letter-spacing:1px;margin-right:0.5rem">⚠ RIESGO:</span>
-    El trading con apalancamiento implica riesgo significativo de pérdida. Resultados históricos no garantizan rendimiento futuro. Opera siempre primero en cuenta demo. AICryptoBot no es asesor financiero.
-  </p>
-</div>
 
 <!-- TELEGRAM -->
 <section class="tg-section" id="telegram">
