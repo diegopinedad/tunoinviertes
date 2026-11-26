@@ -1,304 +1,501 @@
 # ============================================================
-# CRYPTOBOTAI — BOT FREE v1.0
-# Estrategia: EMA 9/21 + Filtro EMA 200 + RSI < 50
-# Backtest 12 meses: +54.2% | Win Rate: 38.6%
-# Rentabilidad real con 5x leverage: ~271%
-# TP: 3% | SL: 1% | Capital por trade: 5%
-# ============================================================
+# CRYPTOBOTAI — BOT FREE v2.0
+# Estrategia: cruce de EMA 8/55 + filtro de tendencia EMA 100 (velas 30m)
+# Largo si EMA8 cruza sobre EMA55 y el precio está sobre EMA100;
+# corto al revés. Take profit 8% / Stop loss 3% (sobre el precio).
 #
-# INSTRUCCIONES DE INSTALACION:
-# 1. Instala Python 3.11+ desde python.org
-# 2. Abre terminal y ejecuta:
-#    pip install python-binance pandas ta requests
-# 3. Ve a testnet.binancefuture.com
-# 4. Crea una cuenta y genera tus API Keys
-# 5. Reemplaza TU_API_KEY y TU_API_SECRET abajo
-# 6. Ejecuta: python free_bot.py
+# BACKTEST BTCUSDT, 12 meses (20-11-2025 a 20-11-2026), sin costos, sin apalancar:
+#   +101,2% | 37 operaciones | win rate 45,9% | pérdida máxima -11,5%
+# ADVERTENCIA: es un resultado histórico, elegido entre unas 400.000
+# combinaciones probadas con esos mismos datos. No garantiza resultados
+# futuros; con comisiones, slippage y funding reales sería menor.
 #
+# INSTALACION (una sola vez)
+#   1. Instala Python 3.11+ desde python.org
+#   2. En la terminal (cmd):   py -m pip install requests pandas ta
+#
+# USO
+#   Modo PAPER (simulado, sin dinero ni API keys) — recomendado para empezar:
+#       py free_bot.py
+#   Modo TESTNET (dinero ficticio; keys de testnet.binancefuture.com):
+#       set MODO=TESTNET
+#       set API_KEY=tu_key
+#       set API_SECRET=tu_secret
+#       py free_bot.py
+#   Modo REAL (dinero real, bajo tu responsabilidad):
+#       set MODO=REAL
+#       set CONFIRMO_REAL=SI
+#       (y tus API keys reales, sin permiso de retiro)
+#   En Mac/Linux usa `export` en vez de `set` y `python3` en vez de `py`.
+#
+# SEGURIDAD
+#   - Nunca pegues ni compartas tus API keys. Crea la key SOLO con permiso de
+#     Futures (nunca retiros) y restringe la IP si puedes.
+#   - Cuenta de Binance Futures en One-way Mode. El bot usa margen aislado.
+#   - Los TP/SL se colocan con las órdenes "algo" de Binance (obligatorias
+#     desde dic-2025 para STOP_MARKET/TAKE_PROFIT_MARKET). Si no se puede
+#     colocar el Stop Loss, el bot cierra la posición y se detiene.
+#   - Opera al cierre de cada vela (no con la vela en curso), largos y
+#     cortos, una posición a la vez.
 # ============================================================
 
-import time, csv, os, requests
+import os, sys, time, csv, json, hmac, hashlib, math
 from datetime import datetime
+from urllib.parse import urlencode
+import requests
 import pandas as pd
 import ta
-from binance.client import Client
-from binance.enums import *
 
 # ─────────────────────────────────────────────────────────────
-#  CONFIGURACION — EDITA SOLO ESTAS DOS LINEAS
+#  CONFIGURACION DEL USUARIO
 # ─────────────────────────────────────────────────────────────
-API_KEY    = "PEGA_TU_API_KEY_AQUI"
-API_SECRET = "PEGA_TU_API_SECRET_AQUI"
+# MODO:  PAPER   = simulado, sin dinero y sin API keys (recomendado para empezar)
+#        TESTNET = dinero ficticio en testnet.binancefuture.com (requiere keys de testnet)
+#        REAL    = dinero real (requiere keys reales y CONFIRMO_REAL=SI)
+MODO        = os.environ.get("MODO", "PAPER").upper()
+API_KEY     = os.environ.get("API_KEY", "PEGA_TU_API_KEY_AQUI")
+API_SECRET  = os.environ.get("API_SECRET", "PEGA_TU_API_SECRET_AQUI")
+
+CAPITAL_PCT   = 0.20     # % del balance que se usa como margen en cada operación
+LEVERAGE      = 5        # apalancamiento. EXPOSICION = CAPITAL_PCT x LEVERAGE
+PAPER_CAPITAL = float(os.environ.get("PAPER_CAPITAL", "10000"))   # solo modo PAPER
+# EXPOSICION 1.0 (20% x 5x) reproduce el backtest. Menos exposición = menos
+# ganancia y menos pérdida; más exposición, al revés (y riesgo de liquidación).
+
 # ─────────────────────────────────────────────────────────────
+#  ESTRATEGIA (no editar si quieres reproducir el backtest)
+# ─────────────────────────────────────────────────────────────
+BOT_ID       = "free"
+NOMBRE       = "BOT FREE v2.0"
+DESCRIPCION  = "Cruce EMA 8/55 + filtro EMA 100 | 30m | TP 8% / SL 3%"
+INTERVAL     = "30m"
+EMA_RAPIDA   = 8
+EMA_LENTA    = 55
+EMA_FILTRO   = 100
+TAKE_PROFIT  = 0.08
+STOP_LOSS    = 0.03
 
-SYMBOL      = "BTCUSDT"
-INTERVAL    = "15m"
-CAPITAL_PCT = 0.05    # 5% del balance por trade
-LEVERAGE    = 5       # 5x apalancamiento
-STOP_LOSS   = 0.010   # 1%  → con 5x = 5% real
-TAKE_PROFIT = 0.030   # 3%  → con 5x = 15% real
-LOG_FILE    = "track_record_free.csv"
+SYMBOL    = "BTCUSDT"
+EXPOSICION = CAPITAL_PCT * LEVERAGE
+PERIODO_MS = {"15m": 900_000, "30m": 1_800_000, "1h": 3_600_000}[INTERVAL]
+DATA_URL   = "https://fapi.binance.com"                      # datos de mercado (públicos)
+TRADE_URL  = ("https://testnet.binancefuture.com" if MODO == "TESTNET"
+              else "https://fapi.binance.com")
+LOG_FILE    = f"track_record_{BOT_ID}_{MODO.lower()}.csv"
+ESTADO_FILE = f"estado_{BOT_ID}_{MODO.lower()}.json"
+STEP, TICK, MIN_NOTIONAL = 0.001, 0.1, 100.0                 # se actualizan al conectar
+OFFSET = 0                                                   # desfase reloj local vs Binance (ms)
 
-# ─── CONEXION ────────────────────────────────────────────────
-print("=" * 54)
-print("  CRYPTOBOTAI — BOT FREE")
-print("  EMA 9/21 + EMA 200 + RSI<50")
-print("  Backtest 12m: +54.2% | WR: 38.6% | Leverage: 5x")
-print("=" * 54)
 
-try:
-    server_time = requests.get(
-        "https://testnet.binancefuture.com/fapi/v1/time",
-        timeout=10
-    ).json()["serverTime"]
-    client = Client(API_KEY, API_SECRET, testnet=True)
-    client.timestamp_offset = server_time - int(time.time() * 1000)
-    client.futures_change_leverage(symbol=SYMBOL, leverage=LEVERAGE)
-    print(f"\n✓ Conectado a Binance Testnet")
-    print(f"✓ Leverage {LEVERAGE}x configurado\n")
-except Exception as e:
-    print(f"\n✗ Error de conexion: {e}")
-    print("  Verifica tus API keys y conexion a internet\n")
-    exit(1)
+# ═════════════════════════════════════════════════════════════
+#  INDICADORES Y SEÑAL
+# ═════════════════════════════════════════════════════════════
+def indicadores(df):
+    df["ema_r"] = ta.trend.ema_indicator(df["close"], window=EMA_RAPIDA)
+    df["ema_l"] = ta.trend.ema_indicator(df["close"], window=EMA_LENTA)
+    df["ema_f"] = ta.trend.ema_indicator(df["close"], window=EMA_FILTRO)
+    return df
 
-# ─── FUNCIONES UTILES ────────────────────────────────────────
-def get_quantity():
-    balance  = client.futures_account_balance()
-    usdt     = next((float(b["balance"]) for b in balance
-                     if b["asset"] == "USDT"), 0)
-    price    = float(client.futures_symbol_ticker(symbol=SYMBOL)["price"])
-    cantidad = round((usdt * CAPITAL_PCT * LEVERAGE) / price, 3)
-    print(f"  Balance: {usdt:.2f} USDT | "
-          f"Poder ({LEVERAGE}x): {usdt*CAPITAL_PCT*LEVERAGE:.2f} | "
-          f"BTC: {cantidad}")
-    return cantidad
 
-def detect_open_position():
-    for pos in client.futures_position_information(symbol=SYMBOL):
-        amt = float(pos["positionAmt"])
-        if amt > 0:
-            e = float(pos["entryPrice"])
-            print(f"  ⚠ Posicion LONG activa @ {e:.2f} — bot la retoma")
-            return "LONG", e
-        elif amt < 0:
-            e = float(pos["entryPrice"])
-            print(f"  ⚠ Posicion SHORT activa @ {e:.2f} — bot la retoma")
-            return "SHORT", e
-    return None, 0
+def senal(df, i=None):
+    """Evalúa la vela cerrada i (por defecto la última). Devuelve 'LONG', 'SHORT' o None."""
+    i = len(df) - 1 if i is None else i
+    if i < 1:
+        return None
+    a, b = df.iloc[i - 1], df.iloc[i]
+    if pd.isna([a.ema_r, a.ema_l, b.ema_r, b.ema_l, b.ema_f]).any():
+        return None
+    cruce_arriba = a.ema_r < a.ema_l and b.ema_r > b.ema_l
+    cruce_abajo = a.ema_r > a.ema_l and b.ema_r < b.ema_l
+    if cruce_arriba and b.close > b.ema_f:
+        return "LONG"
+    if cruce_abajo and b.close < b.ema_f:
+        return "SHORT"
+    return None
 
-def cancel_orders():
+
+def resumen(df):
+    b = df.iloc[-1]
+    return (f"P {b.close:,.0f} | EMA{EMA_RAPIDA} {b.ema_r:,.0f} EMA{EMA_LENTA} {b.ema_l:,.0f} "
+            f"EMA{EMA_FILTRO} {b.ema_f:,.0f}")
+
+
+# ═════════════════════════════════════════════════════════════
+#  CONEXION CON BINANCE (sin librerías externas de Binance)
+# ═════════════════════════════════════════════════════════════
+def firmar(query, secret):
+    return hmac.new(secret.encode(), query.encode(), hashlib.sha256).hexdigest()
+
+
+def api(metodo, ruta, params=None, firmado=False, base=None):
+    params = dict(params or {})
+    if firmado:
+        params["timestamp"] = int(time.time() * 1000) + OFFSET
+        params["recvWindow"] = 10000
+    q = urlencode(params)
+    if firmado:
+        q += "&signature=" + firmar(q, API_SECRET)
+    r = requests.request(metodo, (base or TRADE_URL) + ruta + "?" + q,
+                         headers={"X-MBX-APIKEY": API_KEY}, timeout=15)
     try:
-        client.futures_cancel_all_open_orders(symbol=SYMBOL)
-    except:
-        pass
+        d = r.json()
+    except ValueError:
+        raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")
+    if isinstance(d, dict) and isinstance(d.get("code"), int) and d["code"] < 0:
+        raise RuntimeError(f"Binance {d['code']}: {d.get('msg')}")
+    return d
 
-def place_exit_orders(side, entry_px, qty):
-    if side == "LONG":
-        tp_px = round(entry_px * (1 + TAKE_PROFIT), 1)
-        sl_px = round(entry_px * (1 - STOP_LOSS), 1)
-        cs    = SIDE_SELL
-    else:
-        tp_px = round(entry_px * (1 - TAKE_PROFIT), 1)
-        sl_px = round(entry_px * (1 + STOP_LOSS), 1)
-        cs    = SIDE_BUY
-    try:
-        client.futures_create_order(
-            symbol=SYMBOL, side=cs,
-            type="TAKE_PROFIT_MARKET",
-            stopPrice=tp_px, closePosition=True,
-            timeInForce="GTE_GTC")
-        print(f"  ✓ Take Profit en {tp_px} "
-              f"(+{TAKE_PROFIT*100}% / +{TAKE_PROFIT*LEVERAGE*100:.0f}% real)")
-    except Exception as e:
-        print(f"  Error TP: {e}")
-    try:
-        client.futures_create_order(
-            symbol=SYMBOL, side=cs,
-            type="STOP_MARKET",
-            stopPrice=sl_px, closePosition=True,
-            timeInForce="GTE_GTC")
-        print(f"  ✓ Stop Loss en {sl_px} "
-              f"(-{STOP_LOSS*100}% / -{STOP_LOSS*LEVERAGE*100:.0f}% real)")
-    except Exception as e:
-        print(f"  Error SL: {e}")
 
-def log_trade(action, price, reason, qty=0, pnl_pct=0, pnl_real=0, pnl_usd=0):
-    exists = os.path.isfile(LOG_FILE)
+def fmt(x):
+    return f"{x:.8f}".rstrip("0").rstrip(".")
+
+
+def a_paso(x, paso):
+    return round(math.floor(x / paso + 1e-9) * paso, 8)
+
+
+def a_tick(x):
+    return round(round(x / TICK) * TICK, 8)
+
+
+def velas():
+    """Últimas 1000 velas CERRADAS (la vela en curso se descarta) con indicadores."""
+    d = api("GET", "/fapi/v1/klines",
+            {"symbol": SYMBOL, "interval": INTERVAL, "limit": 1000}, base=DATA_URL)
+    df = pd.DataFrame(d, columns=["open_time", "open", "high", "low", "close", "volume",
+                                  "close_time", "qav", "nt", "tbb", "tbq", "ig"])
+    for c in ["open", "high", "low", "close"]:
+        df[c] = pd.to_numeric(df[c])
+    df["open_time"] = df["open_time"].astype("int64")
+    df["close_time"] = df["close_time"].astype("int64")
+    df = df[df["close_time"] < int(time.time() * 1000) + OFFSET].reset_index(drop=True)
+    return indicadores(df)
+
+
+def balance():
+    if MODO == "PAPER":
+        return ESTADO["paper_balance"]
+    err = None
+    for ruta in ("/fapi/v3/balance", "/fapi/v2/balance"):
+        try:
+            for b in api("GET", ruta, firmado=True):
+                if b["asset"] == "USDT":
+                    return float(b.get("balance") or b.get("crossWalletBalance"))
+        except Exception as e:
+            err = e
+    raise RuntimeError(f"No pude leer el balance: {err}")
+
+
+def posicion_real():
+    """Posición abierta en Binance: (lado, precio_entrada, cantidad) o None."""
+    err, datos = None, None
+    for ruta in ("/fapi/v3/positionRisk", "/fapi/v2/positionRisk"):
+        try:
+            datos = api("GET", ruta, {"symbol": SYMBOL}, firmado=True)
+            break
+        except Exception as e:
+            err = e
+    if datos is None:
+        raise RuntimeError(f"No pude leer la posición: {err}")
+    for p in datos:
+        amt = float(p["positionAmt"])
+        if amt != 0:
+            return ("LONG" if amt > 0 else "SHORT"), float(p["entryPrice"]), abs(amt)
+    return None
+
+
+def cancelar_ordenes_pendientes():
+    """Cancela TP/SL pendientes (órdenes algo y normales). Evita órdenes huérfanas."""
+    if MODO == "PAPER":
+        return
+    for metodo, ruta in (("DELETE", "/fapi/v1/algoOpenOrders"),
+                         ("DELETE", "/fapi/v1/allOpenOrders")):
+        try:
+            api(metodo, ruta, {"symbol": SYMBOL}, firmado=True)
+        except Exception as e:
+            print(f"  (aviso al cancelar órdenes pendientes {ruta}: {e})")
+
+
+def orden_algo(tipo, lado_cierre, trigger):
+    return api("POST", "/fapi/v1/algoOrder",
+               {"algoType": "CONDITIONAL", "symbol": SYMBOL, "side": lado_cierre,
+                "type": tipo, "triggerPrice": fmt(trigger), "closePosition": "true"},
+               firmado=True)
+
+
+def cerrar_a_mercado(pos):
+    lado_cierre = "SELL" if pos["lado"] == "LONG" else "BUY"
+    api("POST", "/fapi/v1/order",
+        {"symbol": SYMBOL, "side": lado_cierre, "type": "MARKET",
+         "quantity": fmt(pos["qty"]), "reduceOnly": "true"}, firmado=True)
+
+
+# ═════════════════════════════════════════════════════════════
+#  ESTADO, REGISTRO
+# ═════════════════════════════════════════════════════════════
+ESTADO = {"paper_balance": PAPER_CAPITAL, "pos": None}
+
+
+def guardar_estado(pos):
+    ESTADO["pos"] = pos
+    with open(ESTADO_FILE, "w", encoding="utf-8") as f:
+        json.dump(ESTADO, f)
+
+
+def cargar_estado():
+    if os.path.isfile(ESTADO_FILE):
+        with open(ESTADO_FILE, encoding="utf-8") as f:
+            ESTADO.update(json.load(f))
+
+
+def log(accion, lado, precio, qty, pnl_precio=None, pnl_cuenta=None, pnl_usd=None,
+        motivo="", bal=None):
+    nuevo = not os.path.isfile(LOG_FILE)
     with open(LOG_FILE, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        if not exists:
-            w.writerow(["Fecha","Hora","Accion","Precio","Cantidad",
-                        "PnL_%","PnL_real_%","PnL_USD","Motivo","Leverage"])
-        now = datetime.now()
-        w.writerow([now.strftime("%Y-%m-%d"), now.strftime("%H:%M:%S"),
-                    action, price, qty,
-                    f"{pnl_pct:.2f}%", f"{pnl_real:.2f}%",
-                    f"${pnl_usd:.2f}", reason, f"{LEVERAGE}x"])
-    print(f"[{datetime.now().strftime('%H:%M:%S')}] "
-          f"{action} @ {price} | {reason}")
+        if nuevo:
+            w.writerow(["Fecha", "Hora", "Modo", "Accion", "Lado", "Precio", "Cantidad",
+                        "PnL_precio_%", "PnL_cuenta_%", "PnL_USD", "Motivo", "Balance"])
+        ahora = datetime.now()
+        w.writerow([ahora.strftime("%Y-%m-%d"), ahora.strftime("%H:%M:%S"), MODO, accion,
+                    lado, precio, qty,
+                    "" if pnl_precio is None else f"{pnl_precio:.2f}",
+                    "" if pnl_cuenta is None else f"{pnl_cuenta:.2f}",
+                    "" if pnl_usd is None else f"{pnl_usd:.2f}",
+                    motivo, "" if bal is None else f"{bal:.2f}"])
 
-# ─── SEÑALES — EMA9/21 + EMA200 + RSI ────────────────────────
-def get_signals():
-    klines = client.futures_klines(
-        symbol=SYMBOL, interval=INTERVAL, limit=250)
-    df = pd.DataFrame(klines, columns=[
-        "time","open","high","low","close","volume",
-        "close_time","qav","num_trades",
-        "taker_buy_base","taker_buy_quote","ignore"])
-    df["close"]  = pd.to_numeric(df["close"])
-    df["high"]   = pd.to_numeric(df["high"])
-    df["low"]    = pd.to_numeric(df["low"])
-    df["ema9"]   = ta.trend.ema_indicator(df["close"], window=9)
-    df["ema21"]  = ta.trend.ema_indicator(df["close"], window=21)
-    df["ema200"] = ta.trend.ema_indicator(df["close"], window=200)
-    df["rsi"]    = ta.momentum.rsi(df["close"], window=14)
-    return df.dropna().reset_index(drop=True)
 
-def check_signal(df):
-    last   = df.iloc[-1]
-    prev   = df.iloc[-2]
-    price  = float(last["close"])
-    ema9   = float(last["ema9"])
-    ema21  = float(last["ema21"])
-    ema200 = float(last["ema200"])
-    rsi    = float(last["rsi"])
+def hora():
+    return datetime.now().strftime("%H:%M:%S")
 
-    golden = (float(prev["ema9"]) < float(prev["ema21"])) and (ema9 > ema21)
-    death  = (float(prev["ema9"]) > float(prev["ema21"])) and (ema9 < ema21)
-    sobre  = price > ema200
-    bajo   = price < ema200
-    tend   = "ALCISTA ▲" if sobre else "BAJISTA ▼"
 
-    print(f"  P:{price:,.0f} | "
-          f"E9:{ema9:,.0f} E21:{ema21:,.0f} E200:{ema200:,.0f} | "
-          f"RSI:{rsi:.1f} | {tend}")
+# ═════════════════════════════════════════════════════════════
+#  OPERACIONES
+# ═════════════════════════════════════════════════════════════
+def niveles(lado, px):
+    s = 1 if lado == "LONG" else -1
+    return a_tick(px * (1 + s * TAKE_PROFIT)), a_tick(px * (1 - s * STOP_LOSS))
 
-    if golden and rsi < 50 and sobre:
-        return "BUY",  price, f"Golden cross RSI={rsi:.1f} sobre EMA200"
-    elif death and rsi > 40 and bajo:
-        return "SELL", price, f"Death cross RSI={rsi:.1f} bajo EMA200"
-    elif golden and not sobre:
-        print("  ⚠ Golden ignorado — precio bajo EMA200")
-        return "HOLD", price, "Filtro EMA200"
-    elif death and not bajo:
-        print("  ⚠ Death ignorado — precio sobre EMA200")
-        return "HOLD", price, "Filtro EMA200"
+
+def proteger(pos):
+    """Coloca SL y TP en Binance (órdenes algo, closePosition). Sin SL no se opera."""
+    lado_cierre = "SELL" if pos["lado"] == "LONG" else "BUY"
+    try:
+        orden_algo("STOP_MARKET", lado_cierre, pos["sl"])
+        print(f"  ✓ Stop Loss en {pos['sl']:,.1f}")
+    except Exception as e:
+        print(f"  ✗ No pude colocar el Stop Loss: {e}")
+        print("    Cierro la posición para no quedar sin protección.")
+        cerrar_a_mercado(pos)
+        cancelar_ordenes_pendientes()
+        raise SystemExit("Bot detenido. Revisa que la API Key tenga permiso de Futures, "
+                         "que la cuenta esté en modo One-way y vuelve a intentar.")
+    try:
+        orden_algo("TAKE_PROFIT_MARKET", lado_cierre, pos["tp"])
+        print(f"  ✓ Take Profit en {pos['tp']:,.1f}")
+    except Exception as e:
+        print(f"  ⚠ No pude colocar el Take Profit ({e}). El bot lo vigilará por software.")
+        pos["tp_software"] = True
+
+
+def abrir(lado, px_cierre, t_ms):
+    bal = balance()
+    qty = a_paso(bal * CAPITAL_PCT * LEVERAGE / px_cierre, STEP)
+    if qty * px_cierre < MIN_NOTIONAL:
+        print(f"  ⚠ Señal {lado} ignorada: la operación ({qty * px_cierre:,.0f} USDT) "
+              f"es menor al mínimo de Binance ({MIN_NOTIONAL:,.0f} USDT). Sube CAPITAL_PCT o el balance.")
+        return None
+    if MODO == "PAPER":
+        entrada = px_cierre
     else:
-        return "HOLD", price, "Sin señal"
+        o = api("POST", "/fapi/v1/order",
+                {"symbol": SYMBOL, "side": "BUY" if lado == "LONG" else "SELL",
+                 "type": "MARKET", "quantity": fmt(qty), "newOrderRespType": "RESULT"},
+                firmado=True)
+        entrada = float(o.get("avgPrice") or 0) or px_cierre
+    tp, sl = niveles(lado, entrada)
+    pos = dict(lado=lado, entrada=entrada, qty=qty, tp=tp, sl=sl, t_ms=t_ms,
+               bal_ini=bal, tp_software=False)
+    print(f"  ▶ ABRIR {lado} @ {entrada:,.1f} | cantidad {qty} | TP {tp:,.1f} | SL {sl:,.1f}")
+    if MODO != "PAPER":
+        proteger(pos)
+    guardar_estado(pos)
+    log("ABRIR", lado, entrada, qty, motivo=f"{NOMBRE} | TP {tp} SL {sl}", bal=bal)
+    return pos
 
-# ─── GESTION DE POSICIONES ───────────────────────────────────
-position    = None
-entry_price = 0
-balance_ini = 0
 
-def open_position(side, price, qty):
-    global position, entry_price, balance_ini
-    cancel_orders()
+def buscar_toque(pos):
+    """Revisa velas de 1 minuto desde la entrada: ¿se tocó el TP o el SL?
+    Si ambos en la misma vela, cuenta el SL (igual que el backtest)."""
+    s = 1 if pos["lado"] == "LONG" else -1
+    inicio = pos["t_ms"]
+    while True:
+        d = api("GET", "/fapi/v1/klines",
+                {"symbol": SYMBOL, "interval": "1m", "startTime": int(inicio), "limit": 1500},
+                base=DATA_URL)
+        for k in d:
+            hi, lo = float(k[2]), float(k[3])
+            tp_ok = hi >= pos["tp"] if s == 1 else lo <= pos["tp"]
+            sl_ok = lo <= pos["sl"] if s == 1 else hi >= pos["sl"]
+            if sl_ok:
+                return "SL", pos["sl"]
+            if tp_ok:
+                return "TP", pos["tp"]
+        if len(d) < 1500:
+            return None
+        inicio = d[-1][0] + 60_000
+
+
+def cerrar(pos, motivo, nivel):
+    cancelar_ordenes_pendientes()
+    if nivel is None:
+        nivel = float(api("GET", "/fapi/v1/ticker/price", {"symbol": SYMBOL},
+                          base=DATA_URL)["price"])
+    s = 1 if pos["lado"] == "LONG" else -1
+    pnl_precio = s * (nivel - pos["entrada"]) / pos["entrada"] * 100
+    if MODO == "PAPER":
+        pnl_usd = pos["bal_ini"] * EXPOSICION * pnl_precio / 100
+        ESTADO["paper_balance"] = pos["bal_ini"] + pnl_usd
+        bal_fin = ESTADO["paper_balance"]
+    else:
+        time.sleep(2)
+        bal_fin = balance()
+        pnl_usd = bal_fin - pos["bal_ini"]           # real, incluye comisiones
+    pnl_cuenta = pnl_usd / pos["bal_ini"] * 100
+    print(f"  ■ CERRAR {pos['lado']} por {motivo} @ {nivel:,.1f} | precio {pnl_precio:+.2f}% | "
+          f"cuenta {pnl_cuenta:+.2f}% ({pnl_usd:+,.2f} USDT) | balance {bal_fin:,.2f}")
+    log("CERRAR", pos["lado"], nivel, pos["qty"], pnl_precio, pnl_cuenta, pnl_usd, motivo, bal_fin)
+    guardar_estado(None)
+    return None
+
+
+def vigilar(pos):
+    if MODO == "PAPER":
+        t = buscar_toque(pos)
+        return cerrar(pos, t[0], t[1]) if t else pos
+    if posicion_real() is None:                      # Binance la cerró (TP/SL) o se cerró a mano
+        t = buscar_toque(pos)
+        return cerrar(pos, *(t if t else ("MANUAL/OTRO", None)))
+    if pos.get("tp_software"):
+        t = buscar_toque(pos)
+        if t and t[0] == "TP":
+            cerrar_a_mercado(pos)
+            return cerrar(pos, "TP (software)", pos["tp"])
+    return pos
+
+
+def recuperar(pos_estado):
+    """Al reiniciar: retoma la posición abierta (PAPER: del archivo; otros: de Binance)."""
+    if MODO == "PAPER":
+        if pos_estado:
+            print(f"  ⚠ Retomo posición simulada {pos_estado['lado']} @ {pos_estado['entrada']:,.1f}")
+        return pos_estado
+    real = posicion_real()
+    if not real:
+        cancelar_ordenes_pendientes()
+        return None
+    lado, entrada, qty = real
+    tp, sl = niveles(lado, entrada)
+    pos = dict(lado=lado, entrada=entrada, qty=qty, tp=tp, sl=sl,
+               t_ms=int(time.time() * 1000) + OFFSET, bal_ini=balance(), tp_software=False)
+    print(f"  ⚠ Posición {lado} abierta en Binance @ {entrada:,.1f}: la retomo y recoloco TP/SL")
+    cancelar_ordenes_pendientes()
+    proteger(pos)
+    guardar_estado(pos)
+    return pos
+
+
+def conectar():
+    global OFFSET, STEP, TICK, MIN_NOTIONAL
+    OFFSET = api("GET", "/fapi/v1/time", base=DATA_URL)["serverTime"] - int(time.time() * 1000)
     try:
-        client.futures_create_order(
-            symbol=SYMBOL,
-            side=SIDE_BUY if side == "BUY" else SIDE_SELL,
-            type=ORDER_TYPE_MARKET, quantity=qty)
-        position    = "LONG" if side == "BUY" else "SHORT"
-        entry_price = price
-        # Guardar balance para calcular PnL en USD
-        bal = client.futures_account_balance()
-        balance_ini = next((float(b["balance"]) for b in bal
-                           if b["asset"] == "USDT"), 0)
-        tp = round(price*(1+TAKE_PROFIT) if position=="LONG"
-                   else price*(1-TAKE_PROFIT), 1)
-        sl = round(price*(1-STOP_LOSS) if position=="LONG"
-                   else price*(1+STOP_LOSS), 1)
-        place_exit_orders(position, price, qty)
-        log_trade(f"ABRIR {position}", price,
-                  f"FREE EMA9/21+EMA200+RSI | TP:{tp} SL:{sl}",
-                  qty)
+        info = api("GET", "/fapi/v1/exchangeInfo", base=DATA_URL)
+        sim = next(s for s in info["symbols"] if s["symbol"] == SYMBOL)
+        for f in sim["filters"]:
+            if f["filterType"] == "LOT_SIZE":
+                STEP = float(f["stepSize"])
+            elif f["filterType"] == "PRICE_FILTER":
+                TICK = float(f["tickSize"])
+            elif f["filterType"] == "MIN_NOTIONAL":
+                MIN_NOTIONAL = float(f.get("notional", MIN_NOTIONAL))
     except Exception as e:
-        print(f"  Error al abrir: {e}")
-
-def close_position(price, reason, qty):
-    global position, entry_price, balance_ini
-    cancel_orders()
+        print(f"  (uso filtros por defecto de {SYMBOL}: {e})")
+    if MODO == "PAPER":
+        return
+    if api("GET", "/fapi/v1/positionSide/dual", firmado=True).get("dualSidePosition"):
+        raise SystemExit("Tu cuenta está en Hedge Mode. Cámbiala a One-way Mode en Binance Futures.")
     try:
-        client.futures_create_order(
-            symbol=SYMBOL,
-            side=SIDE_SELL if position == "LONG" else SIDE_BUY,
-            type=ORDER_TYPE_MARKET,
-            quantity=qty, reduceOnly=True)
-        # Calcular PnL
-        pnl_pct  = (price - entry_price) / entry_price * 100
-        if position == "SHORT": pnl_pct = -pnl_pct
-        pnl_real = pnl_pct * LEVERAGE
-        pnl_usd  = balance_ini * CAPITAL_PCT * (pnl_real / 100)
-        log_trade(f"CERRAR {position}", price, reason,
-                  qty, pnl_pct, pnl_real, pnl_usd)
-        print(f"  PnL bruto: {pnl_pct:+.2f}% | "
-              f"PnL real ({LEVERAGE}x): {pnl_real:+.2f}% | "
-              f"USD: ${pnl_usd:+.2f}")
-        position    = None
-        entry_price = 0
-        balance_ini = 0
+        api("POST", "/fapi/v1/marginType", {"symbol": SYMBOL, "marginType": "ISOLATED"}, firmado=True)
     except Exception as e:
-        print(f"  Error al cerrar: {e}")
+        if "-4046" not in str(e):
+            print(f"  (aviso margen aislado: {e})")
+    api("POST", "/fapi/v1/leverage", {"symbol": SYMBOL, "leverage": LEVERAGE}, firmado=True)
 
-def check_exit(price, qty):
-    global position, entry_price
-    for pos in client.futures_position_information(symbol=SYMBOL):
-        if float(pos["positionAmt"]) == 0 and position:
-            print("  Posicion cerrada por Binance (TP o SL alcanzado)")
-            position    = None
-            entry_price = 0
-            return
-    if position == "LONG":
-        chg = (price - entry_price) / entry_price
-        if chg <= -STOP_LOSS or chg >= TAKE_PROFIT:
-            close_position(price, "Cierre respaldo manual", qty)
-    elif position == "SHORT":
-        chg = (entry_price - price) / entry_price
-        if chg <= -STOP_LOSS or chg >= TAKE_PROFIT:
-            close_position(price, "Cierre respaldo manual", qty)
 
-# ─── LOOP PRINCIPAL ──────────────────────────────────────────
-def run_bot():
-    global position, entry_price
+def validar():
+    if MODO not in ("PAPER", "TESTNET", "REAL"):
+        raise SystemExit("MODO debe ser PAPER, TESTNET o REAL.")
+    if MODO != "PAPER" and API_KEY.startswith("PEGA_TU"):
+        raise SystemExit("Faltan tus API Keys (variables API_KEY y API_SECRET).")
+    if MODO == "REAL" and os.environ.get("CONFIRMO_REAL", "").upper() != "SI":
+        raise SystemExit("MODO REAL usa dinero real. Si estás seguro, define CONFIRMO_REAL=SI.")
 
-    print(f"  Par: {SYMBOL} | Temporalidad: {INTERVAL}")
-    print(f"  Capital por trade: {CAPITAL_PCT*100:.0f}%")
-    print(f"  Apalancamiento: {LEVERAGE}x")
-    print(f"  Take Profit: {TAKE_PROFIT*100:.0f}% bruto "
-          f"({TAKE_PROFIT*LEVERAGE*100:.0f}% real con {LEVERAGE}x)")
-    print(f"  Stop Loss:    {STOP_LOSS*100:.0f}% bruto "
-          f"({STOP_LOSS*LEVERAGE*100:.0f}% real con {LEVERAGE}x)")
-    print(f"  Log: {LOG_FILE}")
-    print("=" * 54 + "\n")
 
-    position, entry_price = detect_open_position()
-    if position:
-        qty = get_quantity()
-        place_exit_orders(position, entry_price, qty)
+def banner():
+    print("=" * 66)
+    print(f"  CRYPTOBOTAI — {NOMBRE}")
+    print(f"  {DESCRIPCION}")
+    print(f"  Modo: {MODO} | {SYMBOL} {INTERVAL} | TP {TAKE_PROFIT*100:g}% / SL {STOP_LOSS*100:g}%")
+    print(f"  Margen {CAPITAL_PCT*100:g}% x {LEVERAGE}x = exposición {EXPOSICION:g}"
+          f"{' (igual al backtest)' if abs(EXPOSICION - 1) < 1e-9 else ' (el backtest usó 1.0)'}")
+    print("  Backtest = resultado histórico, sin costos; no garantiza resultados futuros.")
+    print(f"  Registro: {LOG_FILE}")
+    print("=" * 66)
 
+
+# ═════════════════════════════════════════════════════════════
+#  LOOP PRINCIPAL
+# ═════════════════════════════════════════════════════════════
+def main():
+    validar()
+    banner()
+    conectar()
+    cargar_estado()
+    pos = recuperar(ESTADO.get("pos"))
+    if MODO == "PAPER":
+        print(f"  Balance simulado: {ESTADO['paper_balance']:,.2f} USDT")
+    ahora = int(time.time() * 1000) + OFFSET
+    periodo = ahora // PERIODO_MS
+    # al iniciar no se opera la vela que ya cerró hace rato: se espera al próximo cierre
+    procesado = periodo if ahora - periodo * PERIODO_MS > 60_000 else None
+    print(f"\n[{hora()}] Esperando el próximo cierre de vela {INTERVAL}...\n")
     while True:
         try:
-            print(f"\n[{datetime.now().strftime('%H:%M:%S')}] "
-                  f"Analizando mercado...")
-            qty    = get_quantity()
-            df     = get_signals()
-            signal, price, reason = check_signal(df)
-
-            if position:
-                print(f"  Posicion activa: {position} @ {entry_price:,.2f}")
-                check_exit(price, qty)
-
-            if signal == "BUY" and not position:
-                open_position("BUY", price, qty)
-            elif signal == "SELL" and not position:
-                open_position("SELL", price, qty)
-
-            print(f"  Proximo analisis en 15 minutos...")
-            time.sleep(900)
-
+            ahora = int(time.time() * 1000) + OFFSET
+            periodo = ahora // PERIODO_MS
+            if pos:
+                pos = vigilar(pos)
+            if periodo != procesado and ahora - periodo * PERIODO_MS >= 3000:
+                df = velas()
+                if int(df["open_time"].iloc[-1]) == (periodo - 1) * PERIODO_MS:
+                    procesado = periodo
+                    lado = senal(df)
+                    print(f"[{hora()}] Vela cerrada | {resumen(df)} | señal: {lado or '—'}"
+                          f"{' | posición abierta: ' + pos['lado'] if pos else ''}")
+                    if lado and not pos:
+                        pos = abrir(lado, float(df["close"].iloc[-1]), periodo * PERIODO_MS)
+                elif ahora - periodo * PERIODO_MS > 120_000:
+                    procesado = periodo
+                    print(f"[{hora()}] La vela no estuvo disponible a tiempo; se omite este ciclo.")
+            time.sleep(20)
+        except KeyboardInterrupt:
+            print("\nBot detenido por el usuario."
+                  f"{' ¡Ojo: hay una posición abierta con TP/SL en Binance!' if pos and MODO != 'PAPER' else ''}")
+            break
         except Exception as e:
-            print(f"  Error: {e} — reintentando en 60s...")
-            time.sleep(60)
+            print(f"[{hora()}] Error: {e} — reintento en 30s")
+            time.sleep(30)
 
-run_bot()
+
+if __name__ == "__main__":
+    main()
