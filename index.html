@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AICryptoBot — Bot de trading para BTC con IA</title>
+<title>tunoinviertes — Bot de trading para BTC con IA</title>
 <meta name="description" content="Bots de trading algorítmico para BTC/USDT en Binance Futures. Reglas públicas, backtest de 12 meses y prueba gratis en cuenta demo.">
 <meta name="theme-color" content="#F6F8FB">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1.5 L29 9 V23 L16 30.5 L3 23 V9 Z' fill='%231D4FFF'/%3E%3Cpath d='M12.5 8 V24 M19.5 6 V21' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3Crect x='10' y='12' width='5' height='8' rx='1' fill='%2300F08C'/%3E%3Crect x='17' y='9' width='5' height='8' rx='1' fill='%23fff'/%3E%3C/svg%3E">
@@ -50,7 +50,7 @@ a{color:inherit}
 /* hero */
 .hero{padding:4.5rem 0 5.5rem}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:3.5rem;align-items:center}
-h1{font:800 clamp(2.5rem,5.2vw,4.4rem)/1.02 var(--display);letter-spacing:-.035em;max-width:15ch}
+h1{font:800 clamp(1.85rem,3.3vw,2.75rem)/1.1 var(--display);letter-spacing:-.025em;max-width:26ch}
 .lede{font-size:1.15rem;color:var(--ink2);max-width:34rem;margin:1.5rem 0 2rem}
 .hero-cta{display:flex;gap:.75rem;flex-wrap:wrap}
 .hero-note{margin-top:1.25rem;font-size:.92rem;color:var(--muted);max-width:30rem}
@@ -84,6 +84,9 @@ h1{font:800 clamp(2.5rem,5.2vw,4.4rem)/1.02 var(--display);letter-spacing:-.035e
 .meta{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;padding:1rem 1.25rem;margin-top:.9rem;border-top:1px solid var(--night-line);font-size:.85rem;color:#8C99B5}
 .meta b{color:#fff;font-weight:600;margin-left:.3rem}
 .term-note{padding:0 1.25rem 1.2rem;font-size:.78rem;color:#8C99B5;line-height:1.5}
+.pay{margin-left:auto;display:inline-flex;align-items:center;background:var(--neon);color:var(--night);font:700 .85rem/1 var(--body);padding:.62rem 1rem;border-radius:99px;text-decoration:none;animation:glow 2.6s ease-in-out infinite;transition:transform .2s,box-shadow .2s}
+.pay:hover{transform:translateY(-1px);box-shadow:0 0 22px rgba(0,240,140,.6);animation:none}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(0,240,140,.45)}50%{box-shadow:0 0 0 6px rgba(0,240,140,0)}}
 
 /* secciones */
 .sec{padding:5.5rem 0}
@@ -97,6 +100,10 @@ h2{font:800 clamp(1.9rem,3.6vw,2.8rem)/1.08 var(--display);letter-spacing:-.03em
 .steps li::before{content:counter(s);display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--neon);color:var(--ink);font:800 .95rem var(--display);margin-bottom:.9rem}
 .steps h3{font:700 1.15rem/1.25 var(--display);letter-spacing:-.01em;margin-bottom:.4rem}
 .steps p{color:var(--ink2);font-size:.97rem}
+.steps-note{margin-top:2rem;font-size:.9rem;color:var(--muted);max-width:46rem}
+.steps-note code{font-size:.85em;background:#E8EDF5;padding:.1rem .35rem;border-radius:4px}
+.lede a{color:var(--blue);font-weight:600;text-underline-offset:3px}
+.lede a:hover{color:var(--blue-d)}
 .steps code{font-size:.85em;background:#E8EDF5;padding:.1rem .35rem;border-radius:4px;overflow-wrap:anywhere}
 
 /* free vs pro */
@@ -113,7 +120,6 @@ table.cmp{width:100%;border-collapse:collapse;min-width:600px}
 .cmp tfoot td,.cmp tfoot th{border-bottom:0;padding-bottom:1.6rem}
 .cmp s{color:var(--muted);font-weight:400;margin-left:.4rem}
 .badge{font:700 .75rem var(--body);background:var(--neon);color:var(--ink);padding:.2rem .6rem;border-radius:99px;margin-left:.5rem;vertical-align:middle}
-.cmp-note{font-size:.85rem;color:var(--muted);margin-top:.9rem;max-width:46rem}
 .soon{margin-top:1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.2rem 1.5rem;border:1.5px dashed var(--ink2);border-radius:12px}
 .soon p{max-width:44rem;color:var(--ink2)}
 .soon strong{font-family:var(--display)}
@@ -165,6 +171,7 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
   .tg-float{padding:.9rem}
   .hero-cta .btn{width:100%}
   .bars,.blabels{gap:.5rem}
+  .pay{width:100%;justify-content:center;margin-top:.25rem;padding:.8rem 1rem}
   .blabels{font-size:.7rem}
   .bar .v{font-size:.78rem}
   table.cmp{min-width:0;table-layout:fixed}
@@ -180,6 +187,7 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
   html{scroll-behavior:auto}
   .live{animation:none}
   .bar i{transition:none}
+  .pay{animation:none}
 }
 </style>
 </head>
@@ -192,9 +200,9 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
 
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#" aria-label="AICryptoBot, inicio">
+    <a class="logo" href="#" aria-label="tunoinviertes, inicio">
       <svg aria-hidden="true"><use href="#mark"/></svg>
-      AICryptoBot
+      tunoinviertes
     </a>
     <ul>
       <li><a href="#resultados">Resultados</a></li>
@@ -211,13 +219,13 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1>Un bot que opera BTC por ti, con reglas que puedes leer.</h1>
-      <p class="lede">Dos estrategias de cruce de medias móviles para BTC/USDT en Binance Futures. Las reglas y el backtest de 12 meses son públicos, y puedes probarlas gratis en una cuenta demo.</p>
+      <h1>Bots de trading algorítmico desarrollados con IA que operan por ti, con reglas claras y fáciles de implementar.</h1>
+      <p class="lede">Dos estrategias de cruce de medias móviles para BTC/USDT en Binance Futures. Las reglas y el bot básico son públicos y puedes probarlas gratis en tu cuenta. <a href="free_bot.py" download>Descargar</a></p>
       <div class="hero-cta">
         <a href="free_bot.py" download class="btn btn-blue">Descargar bot gratis</a>
         <a href="#resultados" class="btn btn-line">Ver resultados</a>
       </div>
-      <p class="hero-note">Por defecto corre en modo simulado, sin dinero real ni API keys. Requiere Python 3.11 o superior y funciona en Windows, Mac y Linux.</p>
+      <p class="hero-note">Requiere Python 3.11 o superior y funciona en Windows, Mac y Linux.</p>
     </div>
 
     <div class="term" id="resultados">
@@ -241,6 +249,7 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
         <span>Velas<b id="m-tf">15 min</b></span>
         <span>Take profit / stop loss<b id="m-tpsl">6% / 3%</b></span>
         <span>Exposición<b>1x</b></span>
+        <a class="pay" href="https://pinedad.gumroad.com/l/myaixl" target="_blank" rel="noopener">Obtener Pro por $29/mes</a>
       </div>
       <p class="term-note">Backtest histórico en BTCUSDT de futuros de Binance, del 20-11-2025 al 20-11-2026, sin comisiones ni slippage. Cada barra supone encender el bot el primer día del período. No es una promesa de resultados futuros.</p>
     </div>
@@ -250,12 +259,12 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
 <section class="sec line" id="como">
   <div class="wrap">
     <h2>Ponlo a correr en cuatro pasos</h2>
-    <p class="sub">Empiezas en modo simulado, sin dinero real y sin API keys.</p>
+    <p class="sub">Empieza en testnet con dinero ficticio y pasa a real cuando estés listo.</p>
     <ol class="steps">
-      <li><h3>Descarga el bot</h3><p>Es un script de Python gratuito. No necesitas saber programar para empezar.</p></li>
-      <li><h3>Instala las librerías</h3><p>Con Python instalado, ejecuta una vez <code>py -m pip install requests pandas ta</code> en la terminal.</p></li>
-      <li><h3>Ejecuta el bot</h3><p>Escribe <code>py free_bot.py</code>. Arranca en modo simulado con $10,000 virtuales, sin cuenta ni API keys.</p></li>
-      <li><h3>Pasa a testnet cuando quieras</h3><p>Con keys de la testnet de Binance, el bot opera con dinero ficticio en una cuenta de prueba.</p></li>
+      <li><h3>Descarga el bot y la guía de instalación</h3><p>Es un script de Python gratuito. No necesitas saber programar para empezar. <a href="guia_bot_free.pdf" download>Descargar guía (PDF)</a></p></li>
+      <li><h3>Sigue la guía paso a paso</h3><p>La guía te explica cómo instalar lo necesario y dejar el bot corriendo en tu computador.</p></li>
+      <li><h3>Prueba en testnet</h3><p>Crea tus API keys en testnet.binancefuture.com y opera con dinero ficticio de Binance.</p></li>
+      <li><h3>Pasa a real cuando quieras</h3><p>Usa las keys de tu cuenta real de Binance Futures, con permiso de Futures y nunca de retiros. Opera con dinero real, bajo tu responsabilidad.</p></li>
     </ol>
   </div>
 </section>
@@ -286,13 +295,12 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
         <tfoot>
           <tr>
             <th scope="row"><span class="sr">Acción</span></th>
-            <td><a href="free_bot.py" download class="btn btn-line">Descargar free_bot.py</a></td>
+            <td><a href="free_bot.py" download class="btn btn-line">Descargar free_bot.py</a><span class="small" style="margin-top:.6rem"><a href="guia_bot_free.pdf" download>Guía de instalación (PDF)</a></span></td>
             <td class="pro"><a href="https://pinedad.gumroad.com/l/myaixl" target="_blank" rel="noopener" class="btn btn-blue">Obtener Pro por $29/mes</a><span class="small" style="margin-top:.6rem">Descarga inmediata por Gumroad. Pago con PayPal o tarjeta.</span></td>
           </tr>
         </tfoot>
       </table>
     </div>
-    <p class="cmp-note">Backtest en BTCUSDT de futuros de Binance, del 20-11-2025 al 20-11-2026, con $10,000 de capital inicial, interés compuesto, sin comisiones, slippage ni funding. Las estrategias se eligieron entre unas 400.000 combinaciones probadas con esos mismos 12 meses, así que las cifras están sesgadas hacia arriba.</p>
 
     <div class="soon">
       <p><strong>Premium, próximamente.</strong> Un bot para altcoins, todavía en desarrollo.</p>
@@ -318,11 +326,19 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
     <div class="faq">
       <details>
         <summary>¿Necesito experiencia en trading?</summary>
-        <div class="det">No. Una vez en marcha, el bot opera solo. Necesitas instalar Python y las librerías, y ejecutar el archivo. El modo simulado no pide cuenta ni API keys. Los pasos están en la sección "Cómo empezar".</div>
+        <div class="det">No. Una vez en marcha, el bot opera solo. Necesitas instalar Python y las librerías, crear tus API keys de prueba en la testnet de Binance y ejecutar el archivo. Los pasos están en la sección "Cómo empezar".</div>
+      </details>
+      <details>
+        <summary>¿Qué es una API y para qué la necesito?</summary>
+        <div class="det">Una API key es como una llave que le das al bot para que opere en tu cuenta de Binance por ti, sin entregarle tu usuario ni tu contraseña. Se compone de dos códigos, la API Key y el API Secret, que tú mismo creas en Binance, en la sección de gestión de API. Al crearla eliges qué puede hacer: para este bot basta con permiso de Futures y nunca de retiros. Puedes borrarla cuando quieras y el bot pierde el acceso al instante. No la compartas con nadie.</div>
+      </details>
+      <details>
+        <summary>¿Mi cuenta está segura con el bot?</summary>
+        <div class="det"><strong>Sí.</strong> El bot corre en tu computador y tus API keys no salen de ahí: solo se usan para hablar con Binance. Las keys se crean sin permiso de retiros, así que nadie puede sacar dinero de tu cuenta con ellas, y puedes restringirlas a tu IP. Además el bot usa margen aislado y coloca un stop loss en cada operación; si no logra colocarlo, cierra la posición y se detiene. El código es público y puedes revisarlo. Lo que sí existe es el riesgo de mercado: el bot puede perder operaciones, por eso recomendamos empezar en testnet.</div>
       </details>
       <details>
         <summary>¿El bot opera con dinero real?</summary>
-        <div class="det">Por defecto no. El bot Free arranca en modo PAPER, una simulación con $10,000 virtuales que no necesita API keys. También tiene modo TESTNET, con dinero ficticio en la testnet de Binance, y modo REAL, que exige confirmarlo de forma explícita y corre bajo tu responsabilidad. Te recomendamos empezar siempre en modo simulado.</div>
+        <div class="det">Por defecto no. El bot Free tiene dos modalidades: TESTNET, con dinero ficticio en la testnet de Binance, y REAL, que exige confirmarlo de forma explícita y corre bajo tu responsabilidad. Te recomendamos empezar siempre en testnet.</div>
       </details>
       <details>
         <summary>¿Qué significan el win rate y la pérdida máxima?</summary>
@@ -348,7 +364,7 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
   <div class="wrap">
     <div>
       <h2>Sigue las señales por Telegram</h2>
-      <p>Cada vez que el bot entra o sale de una operación, lo publicamos en el grupo: dirección, precio de entrada, take profit, stop loss y resultado. El grupo es público y gratis.</p>
+      <p>Cada vez que nuestro bot entra o sale de una operación, lo publica en el grupo: dirección, precio de entrada, take profit, stop loss y resultado. El grupo es público y gratis.</p>
     </div>
     <div>
       <a href="https://t.me/aicriptobots" target="_blank" rel="noopener" class="btn btn-tg"><svg aria-hidden="true"><use href="#tg"/></svg>Unirme al grupo gratis</a>
@@ -360,12 +376,12 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#" aria-label="AICryptoBot, volver arriba">
+    <a class="logo" href="#" aria-label="tunoinviertes, volver arriba">
       <svg aria-hidden="true"><use href="#mark"/></svg>
-      AICryptoBot
+      tunoinviertes
     </a>
-    <p><strong>Aviso de riesgo.</strong> El trading de criptomonedas con apalancamiento implica un riesgo significativo de pérdida. Los resultados del backtesting no garantizan ganancias futuras. Opera solo con dinero que puedas permitirte perder. AICryptoBot no es asesor financiero, y esta plataforma es solo para fines educativos y de investigación.</p>
-    <p>© 2026 AICryptoBot. Todos los derechos reservados.</p>
+    <p><strong>Aviso de riesgo.</strong> El trading de criptomonedas con apalancamiento implica un riesgo significativo de pérdida. Los resultados del backtesting no garantizan ganancias futuras. Opera solo con dinero que puedas permitirte perder. tunoinviertes no es asesor financiero, y esta plataforma es solo para fines educativos y de investigación.</p>
+    <p>© 2026 tunoinviertes. Todos los derechos reservados.</p>
   </div>
 </footer>
 
