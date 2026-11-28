@@ -35,7 +35,7 @@ a{color:inherit}
 .btn-line:hover{background:var(--ink);color:#fff}
 .btn-tg{background:var(--tg);color:#fff}
 .btn-tg:hover{background:var(--tg-d);box-shadow:0 0 0 4px rgba(26,127,176,.25)}
-.btn-sm{padding:.7rem 1.1rem;font-size:.92rem}
+.btn-sm{padding:.7rem 1.1rem;font-size:.92rem;white-space:nowrap}
 .btn svg{width:20px;height:20px;flex-shrink:0}
 
 /* navegación */
@@ -96,12 +96,10 @@ h2{font:800 clamp(1.9rem,3.6vw,2.8rem)/1.08 var(--display);letter-spacing:-.03em
 
 /* pasos */
 .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem;counter-reset:s}
-.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:1.1rem}
+.steps li{counter-increment:s}
 .steps li::before{content:counter(s);display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--neon);color:var(--ink);font:800 .95rem var(--display);margin-bottom:.9rem}
 .steps h3{font:700 1.15rem/1.25 var(--display);letter-spacing:-.01em;margin-bottom:.4rem}
 .steps p{color:var(--ink2);font-size:.97rem}
-.steps-note{margin-top:2rem;font-size:.9rem;color:var(--muted);max-width:46rem}
-.steps-note code{font-size:.85em;background:#E8EDF5;padding:.1rem .35rem;border-radius:4px}
 .lede a{color:var(--blue);font-weight:600;text-underline-offset:3px}
 .lede a:hover{color:var(--blue-d)}
 .steps code{font-size:.85em;background:#E8EDF5;padding:.1rem .35rem;border-radius:4px;overflow-wrap:anywhere}
@@ -147,13 +145,63 @@ details[open] summary::after{transform:rotate(45deg)}
 
 /* footer */
 footer{padding:3rem 0 4rem}
-footer .wrap{display:grid;gap:1.1rem;max-width:760px}
+footer .wrap{display:grid;gap:2rem}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.fcols h4{font:700 .95rem var(--display);margin-bottom:.7rem}
+.fcols ul{list-style:none;display:grid;gap:.45rem}
+.fcols a{text-decoration:none;color:var(--ink2);font-size:.92rem}
+.fcols a:hover{color:var(--blue);text-decoration:underline}
+.fcols .brandcol p{margin-top:.8rem;max-width:20rem}
 footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
+.legal{border-top:1px solid var(--line);padding-top:1.5rem;display:grid;gap:.8rem;max-width:760px}
 
 /* botón flotante telegram */
 .tg-float{position:fixed;right:1.5rem;bottom:1.5rem;z-index:60;display:flex;align-items:center;gap:.6rem;background:var(--tg);color:#fff;text-decoration:none;padding:.8rem 1.2rem .8rem 1rem;border-radius:99px;font:600 .9rem var(--body);box-shadow:0 8px 28px rgba(26,127,176,.45);transition:background .2s,transform .2s}
 .tg-float:hover{background:var(--tg-d);transform:translateY(-2px)}
 .tg-float svg{width:22px;height:22px}
+
+
+/* franja de confianza */
+.trust{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;padding:1.6rem 0}
+.trust li{display:flex;gap:.8rem;align-items:flex-start}
+.trust svg{width:26px;height:26px;flex-shrink:0;color:var(--blue);margin-top:.15rem}
+.trust b{display:block;font:700 .98rem/1.3 var(--display);letter-spacing:-.01em}
+.trust span{display:block;font-size:.88rem;color:var(--muted);line-height:1.4;margin-top:.15rem}
+.hero-note b{color:var(--ink);font-weight:600}
+
+/* pasos con conector */
+.steps li{position:relative;border-top:0;padding-top:0}
+.steps li::before{margin-bottom:1rem}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:1rem;left:2.75rem;right:-1rem;height:2px;background:var(--line)}
+
+/* tarjetas de bots */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2.75rem;align-items:stretch}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:1.6rem;display:flex;flex-direction:column;gap:1.1rem;position:relative}
+.plan.pro{border-color:var(--ink);box-shadow:0 22px 44px -30px rgba(10,16,32,.5);overflow:hidden}
+.plan.pro::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--neon)}
+.plan.soon-card{background:transparent;border:1.5px dashed var(--ink2)}
+.plan-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.plan h3{font:800 1.4rem/1.1 var(--display);letter-spacing:-.02em}
+.tag{font:600 .78rem/1 var(--body);background:#EAEFF8;color:var(--ink2);padding:.38rem .7rem;border-radius:99px}
+.plan.pro .tag{background:var(--neon);color:var(--ink)}
+.plan .one{color:var(--ink2);font-size:.97rem;min-height:3.1em}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;padding:1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pstats dt{white-space:nowrap;font-size:.74rem;color:var(--muted);line-height:1.25}
+.pstats dd{font:800 1.3rem/1.2 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:.2rem}
+.pstats dd.g{color:#00844D}
+.pmeta{font-size:.86rem;color:var(--muted)}
+.price{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.price strong{font:800 1.9rem/1 var(--display);letter-spacing:-.03em}
+.price s{color:var(--muted)}
+.price small{flex-basis:100%;font-size:.84rem;color:var(--muted)}
+.plan .btn{width:100%}
+.plan .cta{margin-top:auto;display:grid;gap:.6rem}
+.plan .alt{font-size:.88rem;text-align:center;color:var(--muted)}
+.plan .alt a{color:var(--blue);font-weight:600;text-underline-offset:3px}
+.full{margin-top:1.5rem}
+.full .det{padding-top:0}
+.full .cmp-wrap{margin-top:.5rem;border-radius:12px}
 
 /* responsive */
 @media(max-width:960px){
@@ -161,12 +209,19 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
   .nav ul{display:none}
   .nav .btn{margin-left:auto}
   .steps{grid-template-columns:1fr 1fr}
+  .steps li:not(:last-child)::after{display:none}
+  .trust ul{grid-template-columns:1fr 1fr}
+  .plans{grid-template-columns:1fr}
+  .plan .one{min-height:0}
 }
 @media(max-width:640px){
   .hero{padding:3rem 0 4rem}
   .sec{padding:4rem 0}
   .stats{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr}
+  .trust ul{grid-template-columns:1fr;gap:1.1rem}
+  .fcols{grid-template-columns:1fr 1fr}
+  .fcols .brandcol{grid-column:1/-1}
   .tg-float span{display:none}
   .tg-float{padding:.9rem}
   .hero-cta .btn{width:100%}
@@ -195,6 +250,10 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 14.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M3 3l18 18"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-test" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3M7.5 15h9"/></symbol>
   <symbol id="mark" viewBox="0 0 32 32"><path d="M16 1.5 L29 9 V23 L16 30.5 L3 23 V9 Z" fill="#1D4FFF"/><path d="M12.5 8 V24 M19.5 6 V21" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="12" width="5" height="8" rx="1" fill="#00F08C"/><rect x="17" y="9" width="5" height="8" rx="1" fill="#fff"/></symbol>
 </svg>
 
@@ -225,7 +284,7 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
         <a href="free_bot.py" download class="btn btn-blue">Descargar bot gratis</a>
         <a href="#resultados" class="btn btn-line">Ver resultados</a>
       </div>
-      <p class="hero-note">Requiere Python 3.11 o superior y funciona en Windows, Mac y Linux.</p>
+      <p class="hero-note"><b>Gratis, sin tarjeta y sin registro.</b> Requiere Python 3.11 o superior; funciona en Windows, Mac y Linux.</p>
     </div>
 
     <div class="term" id="resultados">
@@ -256,7 +315,18 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
   </div>
 </section>
 
-<section class="sec line" id="como">
+<section class="trust" aria-label="Por qué puedes confiar">
+  <div class="wrap">
+    <ul>
+      <li><svg aria-hidden="true"><use href="#i-code"/></svg><div><b>Código público</b><span>Lees lo que hace el bot antes de usarlo</span></div></li>
+      <li><svg aria-hidden="true"><use href="#i-key"/></svg><div><b>Keys sin permiso de retiros</b><span>El bot opera, nunca saca dinero</span></div></li>
+      <li><svg aria-hidden="true"><use href="#i-pc"/></svg><div><b>Corre en tu computador</b><span>Tus keys no salen de ahí</span></div></li>
+      <li><svg aria-hidden="true"><use href="#i-test"/></svg><div><b>Testnet primero</b><span>Practica con dinero ficticio</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="como">
   <div class="wrap">
     <h2>Ponlo a correr en cuatro pasos</h2>
     <p class="sub">Empieza en testnet con dinero ficticio y pasa a real cuando estés listo.</p>
@@ -271,52 +341,78 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
 
 <section class="sec line" id="planes">
   <div class="wrap">
-    <h2>Bot Free y Bot Pro, lado a lado</h2>
+    <h2>Elige tu bot</h2>
     <p class="sub">Cifras de backtest de 12 meses en BTC/USDT, sin costos y sin apalancar. Son historia, no una promesa de resultados.</p>
 
-    <div class="cmp-wrap">
-      <table class="cmp">
-        <thead>
-          <tr><th scope="col"><span class="sr">Característica</span></th><th scope="col">Bot Free</th><th scope="col" class="pro">Bot Pro<span class="badge">Más popular</span></th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Velas</th><td>30 min</td><td class="pro">15 min</td></tr>
-          <tr><th scope="row">Estrategia</th><td>Cruce EMA 8/55 con filtro EMA 100</td><td class="pro">Cruce EMA 13/55 con filtro EMA 100, más RSI, Estocástico y ADX</td></tr>
-          <tr><th scope="row">Take profit / stop loss</th><td>8% / 3%</td><td class="pro">6% / 3%</td></tr>
-          <tr><th scope="row">Rentabilidad, 12 meses</th><td class="big">+101.2%</td><td class="pro big">+186.6%</td></tr>
-          <tr><th scope="row">Rentabilidad, 6 meses</th><td>+42.8%</td><td class="pro">+48.8%</td></tr>
-          <tr><th scope="row">Win rate</th><td>45.9%</td><td class="pro">59.6%</td></tr>
-          <tr><th scope="row">Pérdida máxima, 12 meses</th><td>-11.5%</td><td class="pro">-5.9%</td></tr>
-          <tr><th scope="row">Operaciones, 12 meses</th><td>37</td><td class="pro">47</td></tr>
-          <tr><th scope="row">Capital final</th><td>$20,120<span class="small">desde $10,000</span></td><td class="pro">$28,660<span class="small">desde $10,000</span></td></tr>
-          <tr><th scope="row">Soporte</th><td>Comunidad</td><td class="pro">Email</td></tr>
-          <tr><th scope="row">Precio</th><td class="big">Gratis</td><td class="pro"><span class="big">$29/mes</span><s>$58</s><span class="small">50% de descuento por tiempo limitado</span></td></tr>
-        </tbody>
-        <tfoot>
-          <tr>
-            <th scope="row"><span class="sr">Acción</span></th>
-            <td><a href="free_bot.py" download class="btn btn-line">Descargar free_bot.py</a><span class="small" style="margin-top:.6rem"><a href="guia_bot_free.pdf" download>Guía de instalación (PDF)</a></span></td>
-            <td class="pro"><a href="https://tunoinviertes.gumroad.com/l/myaixl" target="_blank" rel="noopener" class="btn btn-blue">Obtener Pro por $29/mes</a><span class="small" style="margin-top:.6rem">Descarga inmediata por Gumroad. Pago con PayPal o tarjeta.</span></td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
-
-    <div class="soon">
-      <p><strong>Premium, próximamente.</strong> Un bot para altcoins, todavía en desarrollo.</p>
-      <a href="https://t.me/tunoinviertes" target="_blank" rel="noopener" class="btn btn-line btn-sm">Avísame en Telegram</a>
-    </div>
-
-    <div class="more">
-      <details>
-        <summary>Reglas de entrada de cada bot</summary>
-        <div class="det">
-          <p><strong>Bot Free:</strong> entra con el cruce de la EMA 8 y la EMA 55, a favor de la EMA 100. Largo si cruza hacia arriba y el precio está sobre la EMA 100; corto al revés. Sale por take profit de 8% o stop loss de 3%.</p>
-          <p><strong>Bot Pro:</strong> entra con el cruce de la EMA 13 y la EMA 55, a favor de la EMA 100, y exige tres filtros más. RSI(21) menor a 60 para largos y mayor a 30 para cortos. Estocástico(14) con K menor a 90 para largos y mayor a 10 para cortos. ADX(10) de 20 o más: si el mercado está lateral, no opera. Sale por take profit de 6% o stop loss de 3%.</p>
-          <p>Ambos operan largos y cortos, una posición a la vez, y entran al cierre de una vela ya cerrada.</p>
+    <div class="plans">
+      <article class="plan">
+        <div class="plan-head"><h3>Bot Free</h3><span class="tag">Tendencia, regla simple</span></div>
+        <p class="one">Cruce de medias móviles con velas de 30 minutos. Para aprender y probar sin gastar.</p>
+        <dl class="pstats">
+          <div><dt>Retorno 12 m</dt><dd class="g">+101.2%</dd></div>
+          <div><dt>Win rate</dt><dd>45.9%</dd></div>
+          <div><dt>Pérdida máx.</dt><dd>-11.5%</dd></div>
+        </dl>
+        <p class="pmeta">37 operaciones en 12 meses. Soporte por la comunidad.</p>
+        <div class="price"><strong>Gratis</strong></div>
+        <div class="cta">
+          <a href="free_bot.py" download class="btn btn-line">Descargar free_bot.py</a>
+          <span class="alt"><a href="guia_bot_free.pdf" download>Guía de instalación (PDF)</a></span>
         </div>
-      </details>
+      </article>
+
+      <article class="plan pro">
+        <div class="plan-head"><h3>Bot Pro</h3><span class="tag">Tendencia filtrada</span></div>
+        <p class="one">Velas de 15 minutos y tres filtros (RSI, Estocástico y ADX) que evitan entrar en mercado lateral.</p>
+        <dl class="pstats">
+          <div><dt>Retorno 12 m</dt><dd class="g">+186.6%</dd></div>
+          <div><dt>Win rate</dt><dd>59.6%</dd></div>
+          <div><dt>Pérdida máx.</dt><dd>-5.9%</dd></div>
+        </dl>
+        <p class="pmeta">47 operaciones en 12 meses. Soporte por email.</p>
+        <div class="price"><strong>$29/mes</strong><s>$58</s><small>50% de descuento por tiempo limitado</small></div>
+        <div class="cta">
+          <a href="https://tunoinviertes.gumroad.com/l/myaixl" target="_blank" rel="noopener" class="btn btn-blue">Obtener Pro por $29/mes</a>
+          <span class="alt">Incluye guía de instalación. Descarga inmediata por Gumroad.</span>
+        </div>
+      </article>
+
+      <article class="plan soon-card">
+        <div class="plan-head"><h3>Bot Premium</h3><span class="tag">Próximamente</span></div>
+        <p class="one">Un bot para altcoins, todavía en desarrollo. Te avisamos primero en el grupo de Telegram.</p>
+        <div class="cta">
+          <a href="https://t.me/tunoinviertes" target="_blank" rel="noopener" class="btn btn-line">Avísame en Telegram</a>
+        </div>
+      </article>
     </div>
+
+    <details class="full">
+      <summary>Comparación completa y reglas de entrada</summary>
+      <div class="det">
+        <div class="cmp-wrap">
+          <table class="cmp">
+            <thead>
+              <tr><th scope="col"><span class="sr">Característica</span></th><th scope="col">Bot Free</th><th scope="col" class="pro">Bot Pro</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Velas</th><td>30 min</td><td class="pro">15 min</td></tr>
+              <tr><th scope="row">Estrategia</th><td>Cruce EMA 8/55 con filtro EMA 100</td><td class="pro">Cruce EMA 13/55 con filtro EMA 100, más RSI, Estocástico y ADX</td></tr>
+              <tr><th scope="row">Take profit / stop loss</th><td>8% / 3%</td><td class="pro">6% / 3%</td></tr>
+              <tr><th scope="row">Rentabilidad, 12 meses</th><td>+101.2%</td><td class="pro">+186.6%</td></tr>
+              <tr><th scope="row">Rentabilidad, 6 meses</th><td>+42.8%</td><td class="pro">+48.8%</td></tr>
+              <tr><th scope="row">Win rate</th><td>45.9%</td><td class="pro">59.6%</td></tr>
+              <tr><th scope="row">Pérdida máxima, 12 meses</th><td>-11.5%</td><td class="pro">-5.9%</td></tr>
+              <tr><th scope="row">Operaciones, 12 meses</th><td>37</td><td class="pro">47</td></tr>
+              <tr><th scope="row">Capital final</th><td>$20,120<span class="small">desde $10,000</span></td><td class="pro">$28,660<span class="small">desde $10,000</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:1rem"><strong>Win rate:</strong> porcentaje de operaciones que cierran en ganancia. <strong>Pérdida máxima:</strong> la mayor caída de la cuenta, de un pico a un valle, durante los 12 meses del backtest. En el futuro puede ser mayor.</p>
+        <p><strong>Bot Free:</strong> entra con el cruce de la EMA 8 y la EMA 55, a favor de la EMA 100. Largo si cruza hacia arriba y el precio está sobre la EMA 100; corto al revés. Sale por take profit de 8% o stop loss de 3%.</p>
+        <p><strong>Bot Pro:</strong> entra con el cruce de la EMA 13 y la EMA 55, a favor de la EMA 100, y exige tres filtros más. RSI(21) menor a 60 para largos y mayor a 30 para cortos. Estocástico(14) con K menor a 90 para largos y mayor a 10 para cortos. ADX(10) de 20 o más: si el mercado está lateral, no opera. Sale por take profit de 6% o stop loss de 3%.</p>
+        <p>Ambos operan largos y cortos, una posición a la vez, y entran al cierre de una vela ya cerrada.</p>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -326,7 +422,7 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
     <div class="faq">
       <details>
         <summary>¿Necesito experiencia en trading?</summary>
-        <div class="det">No. Una vez en marcha, el bot opera solo. Necesitas instalar Python y las librerías, crear tus API keys de prueba en la testnet de Binance y ejecutar el archivo. Los pasos están en la sección "Cómo empezar".</div>
+        <div class="det">No. Una vez en marcha, el bot opera solo. Necesitas instalar Python y las librerías, crear tus API keys de prueba en la testnet de Binance y ejecutar el archivo. La guía en PDF te lleva paso a paso.</div>
       </details>
       <details>
         <summary>¿Qué es una API y para qué la necesito?</summary>
@@ -334,23 +430,11 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
       </details>
       <details>
         <summary>¿Mi cuenta está segura con el bot?</summary>
-        <div class="det"><strong>Sí.</strong> El bot corre en tu computador y tus API keys no salen de ahí: solo se usan para hablar con Binance. Las keys se crean sin permiso de retiros, así que nadie puede sacar dinero de tu cuenta con ellas, y puedes restringirlas a tu IP. Además el bot usa margen aislado y coloca un stop loss en cada operación; si no logra colocarlo, cierra la posición y se detiene. El código es público y puedes revisarlo. Lo que sí existe es el riesgo de mercado: el bot puede perder operaciones, por eso recomendamos empezar en testnet.</div>
-      </details>
-      <details>
-        <summary>¿El bot opera con dinero real?</summary>
-        <div class="det">Por defecto no. El bot Free tiene dos modalidades: TESTNET, con dinero ficticio en la testnet de Binance, y REAL, que exige confirmarlo de forma explícita y corre bajo tu responsabilidad. Te recomendamos empezar siempre en testnet.</div>
-      </details>
-      <details>
-        <summary>¿Qué significan el win rate y la pérdida máxima?</summary>
-        <div class="det">El win rate es el porcentaje de operaciones que cierran en ganancia: 45.9% en Free y 59.6% en Pro. La pérdida máxima es la mayor caída de la cuenta, de un pico a un valle, durante los 12 meses del backtest: -11.5% en Free y -5.9% en Pro. En el futuro puede ser mayor.</div>
-      </details>
-      <details>
-        <summary>¿Qué diferencia hay entre Free y Pro?</summary>
-        <div class="det">Free usa velas de 30 minutos y una regla simple: cruce de EMA 8/55 a favor de la EMA 100. Pro usa velas de 15 minutos, cruce de EMA 13/55 a favor de la EMA 100, y suma tres filtros (RSI, Estocástico y ADX) para evitar entradas en mercado lateral o en extremos.</div>
+        <div class="det"><strong>Sí.</strong> El bot corre en tu computador y tus API keys no salen de ahí: solo se usan para hablar con Binance. Las keys se crean sin permiso de retiros, así que nadie puede sacar dinero de tu cuenta con ellas, y puedes restringirlas a tu IP. Además el bot usa margen aislado y coloca un stop loss en cada operación; si no logra colocarlo, cierra la posición y se detiene. El modo de dinero real exige confirmarlo de forma explícita, y el código es público para que lo revises. Lo que sí existe es el riesgo de mercado: el bot puede perder operaciones, por eso recomendamos empezar en testnet.</div>
       </details>
       <details>
         <summary>¿El apalancamiento multiplica también las pérdidas?</summary>
-        <div class="det">Sí. Las cifras del backtest corresponden a una exposición de 1x, que el bot reproduce por defecto con 20% del balance como margen y apalancamiento de 5x. Si subes la exposición, ganancias y pérdidas se multiplican, incluida la pérdida máxima, y aparece el riesgo de liquidación. Empieza en modo simulado y no arriesgues más de lo que puedas permitirte perder.</div>
+        <div class="det">Sí. Las cifras del backtest corresponden a una exposición de 1x, que el bot reproduce por defecto con 20% del balance como margen y apalancamiento de 5x. Si subes la exposición, ganancias y pérdidas se multiplican, incluida la pérdida máxima, y aparece el riesgo de liquidación. Empieza en testnet y no arriesgues más de lo que puedas permitirte perder.</div>
       </details>
       <details>
         <summary>¿Un buen backtest garantiza ganancias?</summary>
@@ -376,12 +460,42 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#" aria-label="tunoinviertes, volver arriba">
-      <svg aria-hidden="true"><use href="#mark"/></svg>
-      tunoinviertes
-    </a>
-    <p><strong>Aviso de riesgo.</strong> El trading de criptomonedas con apalancamiento implica un riesgo significativo de pérdida. Los resultados del backtesting no garantizan ganancias futuras. Opera solo con dinero que puedas permitirte perder. tunoinviertes no es asesor financiero, y esta plataforma es solo para fines educativos y de investigación.</p>
-    <p>© 2026 tunoinviertes. Todos los derechos reservados.</p>
+    <div class="fcols">
+      <div class="brandcol">
+        <a class="logo" href="#" aria-label="tunoinviertes, volver arriba">
+          <svg aria-hidden="true"><use href="#mark"/></svg>
+          tunoinviertes
+        </a>
+        <p>Bots de trading algorítmico para BTC/USDT en Binance Futures.</p>
+      </div>
+      <div>
+        <h4>Producto</h4>
+        <ul>
+          <li><a href="#resultados">Resultados</a></li>
+          <li><a href="#como">Cómo empezar</a></li>
+          <li><a href="#planes">Bot Free y Pro</a></li>
+          <li><a href="#faq">Preguntas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Descargas</h4>
+        <ul>
+          <li><a href="free_bot.py" download>Bot Free (free_bot.py)</a></li>
+          <li><a href="guia_bot_free.pdf" download>Guía de instalación</a></li>
+          <li><a href="https://tunoinviertes.gumroad.com/l/myaixl" target="_blank" rel="noopener">Obtener Bot Pro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Comunidad</h4>
+        <ul>
+          <li><a href="https://t.me/tunoinviertes" target="_blank" rel="noopener">Grupo de Telegram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p><strong>Aviso de riesgo.</strong> El trading de criptomonedas con apalancamiento implica un riesgo significativo de pérdida. Los resultados del backtesting no garantizan ganancias futuras. Opera solo con dinero que puedas permitirte perder. tunoinviertes no es asesor financiero, y esta plataforma es solo para fines educativos y de investigación.</p>
+      <p>© 2026 tunoinviertes. Todos los derechos reservados.</p>
+    </div>
   </div>
 </footer>
 
