@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>tunoinviertes — Bot de trading para BTC con IA</title>
-<meta name="description" content="Bots de trading algorítmico para BTC/USDT en Binance Futures. Reglas públicas, backtest de 12 meses y prueba gratis en cuenta demo.">
+<title>tunoinviertes — Bots de trading para BTC y SOL con IA</title>
+<meta name="description" content="Bots de trading algorítmico para BTC/USDT y SOL/USDT en Binance Futures. Reglas públicas, backtest de 12 meses y prueba gratis en cuenta demo.">
 <meta name="theme-color" content="#F6F8FB">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1.5 L29 9 V23 L16 30.5 L3 23 V9 Z' fill='%231D4FFF'/%3E%3Cpath d='M12.5 8 V24 M19.5 6 V21' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3Crect x='10' y='12' width='5' height='8' rx='1' fill='%2300F08C'/%3E%3Crect x='17' y='9' width='5' height='8' rx='1' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,6 +80,8 @@ h1{font:800 clamp(1.85rem,3.3vw,2.75rem)/1.1 var(--display);letter-spacing:-.025
 .bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:.4rem}
 .bar .v{font:800 .92rem var(--display);font-variant-numeric:tabular-nums;color:#fff}
 .bar i{display:block;width:100%;height:4px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--neon),rgba(0,240,140,.22));box-shadow:0 0 20px rgba(0,240,140,.35);transition:height .9s cubic-bezier(.3,.6,.2,1)}
+.bar.na i{background:var(--night-line);box-shadow:none}
+.bar.na .v{color:#8C99B5;font-weight:600}
 .blabels{display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem;margin:.5rem 1.25rem 0;text-align:center;font-size:.78rem;color:#8C99B5}
 .meta{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;padding:1rem 1.25rem;margin-top:.9rem;border-top:1px solid var(--night-line);font-size:.85rem;color:#8C99B5}
 .meta b{color:#fff;font-weight:600;margin-left:.3rem}
@@ -190,12 +192,17 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
 .pstats dt{white-space:nowrap;font-size:.74rem;color:var(--muted);line-height:1.25}
 .pstats dd{font:800 1.3rem/1.2 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:.2rem}
 .pstats dd.g{color:#00844D}
-.pmeta{font-size:.86rem;color:var(--muted)}
+.pmeta{font-size:.86rem;line-height:1.5;color:var(--muted);min-height:4.5em}
+@media(max-width:560px){.seg .hd{display:none}.pmeta{min-height:0}}
 .price{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
 .price strong{font:800 1.9rem/1 var(--display);letter-spacing:-.03em}
-.price s{color:var(--muted)}
+.price s{color:var(--muted);font:600 1.15rem/1 var(--display)}
+.price .off{font:700 .78rem/1 var(--body);background:var(--neon);color:var(--ink);padding:.38rem .6rem;border-radius:99px}
 .price small{flex-basis:100%;font-size:.84rem;color:var(--muted)}
 .plan .btn{width:100%}
+.perks{list-style:none;display:grid;gap:.4rem;font-size:.92rem;color:var(--ink2)}
+.perks li{padding-left:1.45rem;position:relative}
+.perks li::before{content:"";position:absolute;left:0;top:.3rem;width:.95rem;height:.95rem;border-radius:50%;background:var(--neon) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230A1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.7 2.7L12 5.5'/%3E%3C/svg%3E") center/70% no-repeat}
 .plan .cta{margin-top:auto;display:grid;gap:.6rem}
 .plan .alt{font-size:.88rem;text-align:center;color:var(--muted)}
 .plan .alt a{color:var(--blue);font-weight:600;text-underline-offset:3px}
@@ -266,7 +273,7 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
     <ul>
       <li><a href="#resultados">Resultados</a></li>
       <li><a href="#como">Cómo empezar</a></li>
-      <li><a href="#planes">Free y Pro</a></li>
+      <li><a href="#planes">Bots</a></li>
       <li><a href="#faq">Preguntas</a></li>
       <li><a href="#telegram">Telegram</a></li>
     </ul>
@@ -279,7 +286,7 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
   <div class="wrap">
     <div>
       <h1>Bots de trading algorítmico desarrollados con IA que operan por ti.</h1>
-      <p class="lede">Dos estrategias de cruce de medias móviles para BTC/USDT en Binance Futures. Las reglas y el bot básico son públicos y puedes probarlas gratis en tu cuenta. <a href="free_bot.py" download>Descargar</a></p>
+      <p class="lede">Estrategias de cruce de medias móviles para BTC/USDT y SOL/USDT en Binance Futures. Las reglas y el bot básico son públicos y puedes probarlas gratis en tu cuenta. <a href="free_bot.py" download>Descargar</a></p>
       <div class="hero-cta">
         <a href="free_bot.py" download class="btn btn-blue">Descargar bot gratis</a>
         <a href="#resultados" class="btn btn-line">Ver resultados</a>
@@ -290,14 +297,15 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
     <div class="term" id="resultados">
       <div class="term-top">
         <div class="seg" role="group" aria-label="Elegir bot">
-          <button type="button" data-bot="pro" aria-pressed="true">Bot Pro</button>
-          <button type="button" data-bot="free" aria-pressed="false">Bot Free</button>
+          <button type="button" data-bot="free" aria-pressed="false"><span class="hd">Bot </span>Free</button>
+          <button type="button" data-bot="pro" aria-pressed="true"><span class="hd">Bot </span>Pro</button>
+          <button type="button" data-bot="premium" aria-pressed="false"><span class="hd">Bot </span>Premium</button>
         </div>
-        <div class="btc"><span class="live" aria-hidden="true"></span>BTC/USDT <b id="btc">—</b></div>
+        <div class="btc"><span class="live" aria-hidden="true"></span><span id="sym">BTC/USDT</span> <b id="btc">—</b></div>
       </div>
       <p class="strat" id="strat"></p>
       <dl class="stats">
-        <div><dt>Rentabilidad 12 meses</dt><dd class="g" id="s-12">+186.6%</dd></div>
+        <div><dt>Rentabilidad 12M</dt><dd class="g" id="s-12">+186.6%</dd></div>
         <div><dt>Win rate</dt><dd id="s-wr">59.6%</dd></div>
         <div><dt>Pérdida máxima</dt><dd id="s-dd">-5.9%</dd></div>
         <div><dt>Operaciones</dt><dd id="s-tr">47</dd></div>
@@ -306,11 +314,11 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
       <div class="blabels"><span>1 mes</span><span>3 meses</span><span>6 meses</span><span>12 meses</span><span>Año 2026</span></div>
       <div class="meta">
         <span>Velas<b id="m-tf">15 min</b></span>
-        <span>Take profit / stop loss<b id="m-tpsl">6% / 3%</b></span>
+        <span id="m-tpsl-w">Take profit / stop loss<b id="m-tpsl">6% / 3%</b></span>
         <span>Exposición<b>1x</b></span>
-        <a class="pay" href="https://tunoinviertes.gumroad.com/l/myaixl" target="_blank" rel="noopener">Obtener Pro por $29/mes</a>
+        <a class="pay" id="pay" href="https://tunoinviertes.gumroad.com/l/myaixl" target="_blank" rel="noopener">Obtener Pro, $20 pago único</a>
       </div>
-      <p class="term-note">Backtest histórico en BTCUSDT de futuros de Binance, del 20-11-2025 al 20-11-2026, sin comisiones ni slippage. Cada barra supone encender el bot el primer día del período. No es una promesa de resultados futuros.</p>
+      <p class="term-note" id="tnote"></p>
     </div>
   </div>
 </section>
@@ -342,7 +350,7 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
 <section class="sec line" id="planes">
   <div class="wrap">
     <h2>Elige tu bot</h2>
-    <p class="sub">Cifras de backtest de 12 meses en BTC/USDT, sin costos y sin apalancar. Son historia, no una promesa de resultados.</p>
+    <p class="sub">Cifras brutas de backtest de 12 meses, sin comisiones ni slippage y con exposición 1x. Free y Pro operan BTC/USDT; Premium opera SOL/USDT. Son historia, no una promesa de resultados.</p>
 
     <div class="plans">
       <article class="plan">
@@ -370,18 +378,28 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
           <div><dt>Pérdida máx.</dt><dd>-5.9%</dd></div>
         </dl>
         <p class="pmeta">47 operaciones en 12 meses. Soporte por email.</p>
-        <div class="price"><strong>$29/mes</strong><s>$58</s><small>50% de descuento por tiempo limitado</small></div>
+        <div class="price"><s>$40</s><strong>$20</strong><span class="off">50% OFF</span><small>Pago único.</small></div>
+        <ul class="perks"><li>Es tuyo: úsalo cuanto quieras en tu cuenta</li><li>Incluye la guía de instalación</li><li>Descarga inmediata</li></ul>
         <div class="cta">
-          <a href="https://tunoinviertes.gumroad.com/l/myaixl" target="_blank" rel="noopener" class="btn btn-blue">Obtener Pro por $29/mes</a>
-          <span class="alt">Incluye guía de instalación. Descarga inmediata por Gumroad.</span>
+          <a href="https://tunoinviertes.gumroad.com/l/myaixl" target="_blank" rel="noopener" class="btn btn-blue">Obtener Pro por $20 (pago único)</a>
+          <span class="alt">Pago con PayPal o tarjeta, por Gumroad.</span>
         </div>
       </article>
 
-      <article class="plan soon-card">
-        <div class="plan-head"><h3>Bot Premium</h3><span class="tag">Próximamente</span></div>
-        <p class="one">Un bot para altcoins, todavía en desarrollo. Te avisamos primero en el grupo de Telegram.</p>
+      <article class="plan">
+        <div class="plan-head"><h3>Bot Premium</h3><span class="tag">Altcoin: SOL/USDT</span></div>
+        <p class="one">Estrategia de tendencia con filtros (RSI, Estocástico y ADX) aplicada a Solana, con velas de 15 minutos.</p>
+        <dl class="pstats">
+          <div><dt>Retorno 12 m</dt><dd class="g">+255.7%</dd></div>
+          <div><dt>Win rate</dt><dd>54.2%</dd></div>
+          <div><dt>Pérdida máx.</dt><dd>-14.1%</dd></div>
+        </dl>
+        <p class="pmeta">48 operaciones. Backtest bruto del 22-10-2025 al 28-11-2026, sin costos. Aún sin prueba en datos posteriores.</p>
+        <div class="price"><s>$60</s><strong>$30</strong><span class="off">50% OFF</span><small>Pago único.</small></div>
+        <ul class="perks"><li>Es tuyo: úsalo cuanto quieras en tu cuenta</li><li>Incluye la guía de instalación</li><li>Descarga inmediata</li></ul>
         <div class="cta">
-          <a href="https://t.me/tunoinviertes" target="_blank" rel="noopener" class="btn btn-line">Avísame en Telegram</a>
+          <a href="https://t.me/tunoinviertes" target="_blank" rel="noopener" class="btn btn-line">Avísame cuando esté disponible</a>
+          <span class="alt">Disponible en Gumroad muy pronto.</span>
         </div>
       </article>
     </div>
@@ -410,7 +428,8 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
         <p style="margin-top:1rem"><strong>Win rate:</strong> porcentaje de operaciones que cierran en ganancia. <strong>Pérdida máxima:</strong> la mayor caída de la cuenta, de un pico a un valle, durante los 12 meses del backtest. En el futuro puede ser mayor.</p>
         <p><strong>Bot Free:</strong> entra con el cruce de la EMA 8 y la EMA 55, a favor de la EMA 100. Largo si cruza hacia arriba y el precio está sobre la EMA 100; corto al revés. Sale por take profit de 8% o stop loss de 3%.</p>
         <p><strong>Bot Pro:</strong> entra con el cruce de la EMA 13 y la EMA 55, a favor de la EMA 100, y exige tres filtros más. RSI(21) menor a 60 para largos y mayor a 30 para cortos. Estocástico(14) con K menor a 90 para largos y mayor a 10 para cortos. ADX(10) de 20 o más: si el mercado está lateral, no opera. Sale por take profit de 6% o stop loss de 3%.</p>
-        <p>Ambos operan largos y cortos, una posición a la vez, y entran al cierre de una vela ya cerrada.</p>
+        <p><strong>Bot Premium (SOL/USDT):</strong> estrategia de tendencia con EMAs, RSI, Estocástico y ADX, con velas de 15 minutos. Las cifras corresponden al backtest del 22-10-2025 al 28-11-2026, con exposición 1x y sin comisiones, slippage ni funding. En ese período SOL cayó cerca de 49%, así que parte del resultado viene de operaciones cortas. La estrategia se eligió entre unas 400.000 combinaciones probadas con esos mismos datos y todavía no se probó con datos posteriores.</p>
+        <p>Los tres bots operan largos y cortos, una posición a la vez, y entran al cierre de una vela ya cerrada.</p>
       </div>
     </details>
   </div>
@@ -438,7 +457,7 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
       </details>
       <details>
         <summary>¿Un buen backtest garantiza ganancias?</summary>
-        <div class="det">No. Estas dos estrategias se eligieron entre unas 400.000 combinaciones probadas con los mismos 12 meses, y una serie de precios aleatoria, sin ninguna ventaja, también produce resultados de +100% a +200% con ese método. Por eso mostramos las cifras como historia y no como promesa, y seguimos probándolas en otros períodos y en otras monedas.</div>
+        <div class="det">No. Estas estrategias se eligieron entre unas 400.000 combinaciones probadas con los mismos 12 meses, y una serie de precios aleatoria, sin ninguna ventaja, también produce resultados de +100% a +200% con ese método. Por eso mostramos las cifras como historia y no como promesa, y seguimos probándolas en otros períodos y en otras monedas.</div>
       </details>
     </div>
   </div>
@@ -466,14 +485,14 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
           <svg aria-hidden="true"><use href="#mark"/></svg>
           tunoinviertes
         </a>
-        <p>Bots de trading algorítmico para BTC/USDT en Binance Futures.</p>
+        <p>Bots de trading algorítmico para BTC/USDT y SOL/USDT en Binance Futures.</p>
       </div>
       <div>
         <h4>Producto</h4>
         <ul>
           <li><a href="#resultados">Resultados</a></li>
           <li><a href="#como">Cómo empezar</a></li>
-          <li><a href="#planes">Bot Free y Pro</a></li>
+          <li><a href="#planes">Los bots</a></li>
           <li><a href="#faq">Preguntas</a></li>
         </ul>
       </div>
@@ -512,28 +531,50 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
       v:[8.7,18.5,48.8,186.6,140.6]},
     free:{r12:'+101.2%',wr:'45.9%',dd:'-11.5%',tr:'37',tf:'30 min',tpsl:'8% / 3%',
       strat:'<b>Bot Free.</b> Cruce EMA 8/55 con filtro EMA 100.',
-      v:[22.2,24.2,42.8,101.2,117.0]}
+      v:[22.2,24.2,42.8,101.2,117.0]},
+    premium:{r12:'+255.7%',wr:'54.2%',dd:'-14.1%',tr:'48',tf:'15 min',tpsl:'8% / 3%',
+      strat:'<b>Bot Premium.</b> Cruce EMA 21/55 con filtro EMA 100, RSI(14), Estocástico(14) y ADX(14), en SOL/USDT.',
+      v:[26.0,74.2,148.8,255.7,191.1]}
   };
-  var MAX=200, H=150;
+  var META={
+    free:{sym:'BTCUSDT',lab:'BTC/USDT',pay:'Descargar gratis',href:'free_bot.py',dl:true,
+      note:'Backtest histórico en BTCUSDT de futuros de Binance, del 20-11-2025 al 20-11-2026, sin comisiones ni slippage. Cada barra supone encender el bot el primer día del período. No es una promesa de resultados futuros.'},
+    pro:{sym:'BTCUSDT',lab:'BTC/USDT',pay:'Obtener Pro, $20 pago único',href:'https://tunoinviertes.gumroad.com/l/myaixl',dl:false,
+      note:'Backtest histórico en BTCUSDT de futuros de Binance, del 20-11-2025 al 20-11-2026, sin comisiones ni slippage. Cada barra supone encender el bot el primer día del período. No es una promesa de resultados futuros.'},
+    premium:{sym:'SOLUSDT',lab:'SOL/USDT',pay:'Premium: avísame cuando salga',href:'https://t.me/tunoinviertes',dl:false,
+      note:'Backtest histórico en SOLUSDT de futuros de Binance, del 22-10-2025 al 28-11-2026, sin comisiones ni slippage. Cada barra supone encender el bot el primer día del período. La estrategia se eligió entre unas 400.000 combinaciones sobre esos mismos datos y no tiene prueba posterior, así que el resultado real puede ser muy distinto. No es una promesa de resultados futuros.'}
+  };
+  var cur='pro';
+  var MAX=260, H=150;
   var barsEl=document.getElementById('bars');
   function set(id,t){document.getElementById(id).textContent=t}
   function build(k){
     var b=D[k];
     barsEl.innerHTML='';
     b.v.forEach(function(v,i){
-      var w=document.createElement('div'); w.className='bar';
-      var s=document.createElement('span'); s.className='v'; s.textContent='+'+v.toFixed(1)+'%';
-      var bar=document.createElement('i'); bar.setAttribute('data-h',Math.max(4,v/MAX*H));
+      var na=(v===null);
+      var w=document.createElement('div'); w.className='bar'+(na?' na':'');
+      var s=document.createElement('span'); s.className='v'; s.textContent=na?'—':'+'+v.toFixed(1)+'%';
+      var bar=document.createElement('i'); bar.setAttribute('data-h',na?4:Math.max(4,v/MAX*H));
       w.appendChild(s); w.appendChild(bar); barsEl.appendChild(w);
     });
     void barsEl.offsetHeight;
     barsEl.querySelectorAll('i').forEach(function(x){x.style.height=x.getAttribute('data-h')+'px'});
-    barsEl.setAttribute('aria-label','Rentabilidad de backtest por período: '+LAB.map(function(l,i){return l+' +'+b.v[i].toFixed(1)+'%'}).join(', '));
+    barsEl.setAttribute('aria-label','Rentabilidad de backtest por período: '+LAB.map(function(l,i){return l+' '+(b.v[i]===null?'sin dato':'+'+b.v[i].toFixed(1)+'%')}).join(', '));
   }
   function show(k){
     var b=D[k];
     set('s-12',b.r12); set('s-wr',b.wr); set('s-dd',b.dd); set('s-tr',b.tr);
-    set('m-tf',b.tf); set('m-tpsl',b.tpsl);
+    set('m-tf',b.tf);
+    var tw=document.getElementById('m-tpsl-w');
+    if(b.tpsl){tw.style.display='';set('m-tpsl',b.tpsl)}else{tw.style.display='none'}
+    var m=META[k]; cur=k;
+    set('sym',m.lab); set('btc','—'); btc();
+    set('tnote',m.note);
+    var pay=document.getElementById('pay');
+    pay.textContent=m.pay; pay.href=m.href;
+    if(m.dl){pay.setAttribute('download','');pay.removeAttribute('target')}
+    else{pay.removeAttribute('download');pay.setAttribute('target','_blank')}
     document.getElementById('strat').innerHTML=b.strat;
     build(k);
     document.querySelectorAll('.seg button').forEach(function(x){
@@ -546,11 +587,12 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
   show('pro');
 
   function btc(){
-    fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT')
+    var k=cur;
+    fetch('https://api.binance.com/api/v3/ticker/price?symbol='+META[k].sym)
       .then(function(r){return r.json()})
       .then(function(d){
         var p=parseFloat(d.price);
-        if(isFinite(p)) set('btc','$'+p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}));
+        if(isFinite(p)&&k===cur) set('btc','$'+p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}));
       }).catch(function(){});
   }
   btc(); setInterval(btc,15000);
