@@ -133,6 +133,8 @@ table.cmp{width:100%;border-collapse:collapse;min-width:760px}
 .cmp td{font-weight:600;font-variant-numeric:tabular-nums}
 .cmp .pro{background:rgba(0,240,140,.09)}
 .cmp thead .pro{box-shadow:inset 0 4px 0 var(--neon)}
+.cmp .prem{background:rgba(46,123,255,.08)}
+.cmp thead .prem{box-shadow:inset 0 4px 0 #2E7BFF}
 .cmp .big{font:800 1.5rem/1.2 var(--display);letter-spacing:-.02em}
 .cmp .small{font-weight:400;color:var(--muted);font-size:.85rem;display:block}
 .cmp tfoot td,.cmp tfoot th{border-bottom:0;padding-bottom:1.6rem}
@@ -208,6 +210,9 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
 .plan h3{font:800 1.4rem/1.1 var(--display);letter-spacing:-.02em}
 .tag{font:600 .78rem/1 var(--body);background:#EAEFF8;color:var(--ink2);padding:.38rem .7rem;border-radius:99px}
 .plan.pro .tag{background:var(--neon);color:var(--ink)}
+.plan.prem{border-color:var(--ink);box-shadow:0 22px 44px -30px rgba(10,16,32,.5),0 0 0 1px rgba(46,123,255,.35);overflow:hidden}
+.plan.prem::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:#2E7BFF;box-shadow:0 0 14px rgba(46,123,255,.7)}
+.plan.prem .tag{background:#D6E4FF;color:#0A2A8A}
 .plan .one{color:var(--ink2);font-size:.97rem;min-height:3.1em}
 .pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;padding:1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pstats dt{white-space:nowrap;font-size:.74rem;color:var(--muted);line-height:1.25}
@@ -220,7 +225,7 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
 .price s{color:var(--muted);font:600 1.15rem/1 var(--display)}
 .price .off{font:700 .78rem/1 var(--body);background:#D93A16;color:#fff;padding:.38rem .6rem;border-radius:99px}
 .price small{flex-basis:100%;font-size:.84rem;color:var(--muted)}
-.plan .btn{width:100%}
+.plan .btn{width:100%;min-height:3.6rem;line-height:1.25;text-align:center;padding:.8rem 1.1rem}
 .perks{list-style:none;display:grid;gap:.4rem;font-size:.92rem;color:var(--ink2)}
 .perks li{padding-left:1.45rem;position:relative}
 .perks li::before{content:"";position:absolute;left:0;top:.3rem;width:.95rem;height:.95rem;border-radius:50%;background:var(--neon) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230A1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.7 2.7L12 5.5'/%3E%3C/svg%3E") center/70% no-repeat}
@@ -418,7 +423,7 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
         </div>
       </article>
 
-      <article class="plan">
+      <article class="plan prem">
         <div class="plan-head"><h3>Bot Premium</h3><span class="tag">Altcoin: SOL/USDT</span></div>
         <p class="one">Estrategia de tendencia con filtros (RSI, Estocástico y ADX) aplicada a Solana, con velas de 15 minutos.</p>
         <dl class="pstats">
@@ -442,20 +447,20 @@ footer p{font-size:.85rem;color:var(--muted);line-height:1.6}
         <div class="cmp-wrap">
           <table class="cmp">
             <thead>
-              <tr><th scope="col"><span class="sr">Característica</span></th><th scope="col">Bot Free</th><th scope="col" class="pro">Bot Pro</th><th scope="col">Bot Premium</th></tr>
+              <tr><th scope="col"><span class="sr">Característica</span></th><th scope="col">Bot Free</th><th scope="col" class="pro">Bot Pro</th><th scope="col" class="prem">Bot Premium</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Par</th><td>BTC/USDT</td><td class="pro">BTC/USDT</td><td>SOL/USDT</td></tr>
-              <tr><th scope="row">Velas</th><td>30 min</td><td class="pro">15 min</td><td>15 min</td></tr>
-              <tr><th scope="row">Estrategia</th><td>Cruce EMA 8/55 con filtro EMA 100</td><td class="pro">Cruce EMA 13/55 con filtro EMA 100, más RSI, Estocástico y ADX</td><td>Cruce EMA 21/55 con filtro EMA 100, más RSI, Estocástico y ADX</td></tr>
-              <tr><th scope="row">Take profit / stop loss</th><td>8% / 3%</td><td class="pro">6% / 3%</td><td>8% / 3%</td></tr>
-              <tr><th scope="row">Período del backtest</th><td>20-11-2025 a 20-11-2026</td><td class="pro">20-11-2025 a 20-11-2026</td><td>22-10-2025 a 28-11-2026</td></tr>
-              <tr><th scope="row">Rentabilidad, 12 meses</th><td>+101.2%</td><td class="pro">+186.6%</td><td>+255.7%</td></tr>
-              <tr><th scope="row">Rentabilidad, 6 meses</th><td>+42.8%</td><td class="pro">+48.8%</td><td>+148.8%</td></tr>
-              <tr><th scope="row">Win rate</th><td>45.9%</td><td class="pro">59.6%</td><td>54.2%</td></tr>
-              <tr><th scope="row">Pérdida máxima, 12 meses</th><td>-11.5%</td><td class="pro">-5.9%</td><td>-14.1%</td></tr>
-              <tr><th scope="row">Operaciones, 12 meses</th><td>37</td><td class="pro">47</td><td>48</td></tr>
-              <tr><th scope="row">Capital final</th><td>$20,120<span class="small">desde $10,000</span></td><td class="pro">$28,660<span class="small">desde $10,000</span></td><td>$35,570<span class="small">desde $10,000</span></td></tr>
+              <tr><th scope="row">Par</th><td>BTC/USDT</td><td class="pro">BTC/USDT</td><td class="prem">SOL/USDT</td></tr>
+              <tr><th scope="row">Velas</th><td>30 min</td><td class="pro">15 min</td><td class="prem">15 min</td></tr>
+              <tr><th scope="row">Estrategia</th><td>Cruce EMA 8/55 con filtro EMA 100</td><td class="pro">Cruce EMA 13/55 con filtro EMA 100, más RSI, Estocástico y ADX</td><td class="prem">Cruce EMA 21/55 con filtro EMA 100, más RSI, Estocástico y ADX</td></tr>
+              <tr><th scope="row">Take profit / stop loss</th><td>8% / 3%</td><td class="pro">6% / 3%</td><td class="prem">8% / 3%</td></tr>
+              <tr><th scope="row">Período del backtest</th><td>20-11-2025 a 20-11-2026</td><td class="pro">20-11-2025 a 20-11-2026</td><td class="prem">22-10-2025 a 28-11-2026</td></tr>
+              <tr><th scope="row">Rentabilidad, 12 meses</th><td>+101.2%</td><td class="pro">+186.6%</td><td class="prem">+255.7%</td></tr>
+              <tr><th scope="row">Rentabilidad, 6 meses</th><td>+42.8%</td><td class="pro">+48.8%</td><td class="prem">+148.8%</td></tr>
+              <tr><th scope="row">Win rate</th><td>45.9%</td><td class="pro">59.6%</td><td class="prem">54.2%</td></tr>
+              <tr><th scope="row">Pérdida máxima, 12 meses</th><td>-11.5%</td><td class="pro">-5.9%</td><td class="prem">-14.1%</td></tr>
+              <tr><th scope="row">Operaciones, 12 meses</th><td>37</td><td class="pro">47</td><td class="prem">48</td></tr>
+              <tr><th scope="row">Capital final</th><td>$20,120<span class="small">desde $10,000</span></td><td class="pro">$28,660<span class="small">desde $10,000</span></td><td class="prem">$35,570<span class="small">desde $10,000</span></td></tr>
             </tbody>
           </table>
         </div>
